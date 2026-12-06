@@ -1,0 +1,27 @@
+HITAYA CHRISTMAS — MISE À JOUR COMPLÈTE
+Cadeaux illustrés + palette Floral / Pink / Red / Berry / Mahogany
+
+Palette appliquée :
+- Floral White  #FFF9F2
+- Pastel Pink   #FFCAD0
+- Racing Red    #F10222
+- Crushed Berry #892325
+- Rich Mahogany #250202
+
+Contenu :
+- public/activity.js : affichage des 22 cadeaux du calendrier
+- public/assets/gifts/ : 22 illustrations individuelles
+- public/activity.css : style de l'Activity, cases cadeaux réduites à environ 70 %, nouvelle palette
+- public/style.css : style du site principal avec la nouvelle palette
+- public/legal.css : style des pages légales avec la nouvelle palette
+
+Installation :
+1. Fais une sauvegarde de ton dossier public actuel.
+2. Décompresse cette archive à la racine du projet.
+3. Accepte le remplacement des fichiers existants.
+4. Vérifie que le dossier public/assets/gifts/ contient les 22 images gift-01.png à gift-22.png.
+5. Redéploie le projet sur FadeHost.
+6. Ferme puis relance l'Activity dans Discord. Si l'ancien style reste visible, force le rechargement ou vide le cache.
+
+Cette mise à jour ne contient pas .env, les jetons Discord, la base de données ni node_modules.
+Les fichiers HTML et les autres fichiers JavaScript ne sont pas modifiés.

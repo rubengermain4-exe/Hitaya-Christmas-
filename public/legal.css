@@ -5,3 +5,11 @@
 header,.content{background:linear-gradient(145deg,rgba(41,27,65,.96),rgba(24,16,42,.96));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #0005}
 header{margin-bottom:18px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 0 10px} .subtitle,.date{color:var(--muted);margin:0}.content h2{font-size:1.15rem;color:#e7c8ff;margin:28px 0 8px}.content h2:first-child{margin-top:0}.content p,.content li{color:#e5dcef}.content ul{padding-left:22px}.content a{color:#e0aaff}.notice{border-left:3px solid var(--accent);padding:12px 16px;background:#ffffff08;border-radius:0 10px 10px 0;color:var(--muted)}footer{padding:24px 4px;text-align:center;color:var(--muted);font-size:.9rem}footer a{color:var(--accent);text-decoration:none;margin:0 8px}
 @media(max-width:560px){body{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.nav{gap:12px}header,.content{border-radius:15px}}
+
+/* HITAYA CHRISTMAS — palette officielle */
+:root{--pink:#FFCAD0;--red:#F10222;--ink:#250202;--panel:rgba(37,2,2,.94);--line:rgba(255,202,208,.3)}
+html,body{background-color:#250202;color:#FFF9F2}
+body{background-image:linear-gradient(145deg,rgba(37,2,2,.97),rgba(137,35,37,.88))}
+a{color:#FFCAD0}
+header,main,section,.card{border-color:rgba(255,202,208,.3)}
+button,.button{background:linear-gradient(100deg,#F10222,#892325);color:#FFF9F2;border-color:#FFCAD0}

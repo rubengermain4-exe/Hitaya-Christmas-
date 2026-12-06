@@ -80,3 +80,78 @@
     font-size: clamp(14px, 4.5vw, 20px);
   }
 }
+
+
+/* =========================================================
+   HITAYA CHRISTMAS — PALETTE FLORAL / BERRY / MAHOGANY
+   Floral White #FFF9F2 · Pastel Pink #FFCAD0
+   Racing Red #F10222 · Crushed Berry #892325
+   Rich Mahogany #250202
+   ========================================================= */
+:root{
+  --night:#250202;
+  --panel:rgba(37,2,2,.91);
+  --panel2:rgba(137,35,37,.88);
+  --pink:#FFCAD0;
+  --pink2:#FFF9F2;
+  --red:#F10222;
+  --gold:#FFCAD0;
+  --snow:#FFF9F2;
+  --muted:#F3C6C8;
+  --line:rgba(255,202,208,.28);
+  --hitaya-floral:#FFF9F2;
+  --hitaya-pink:#FFCAD0;
+  --hitaya-red:#F10222;
+  --hitaya-berry:#892325;
+  --hitaya-mahogany:#250202;
+}
+html,body{color:var(--hitaya-floral);background-color:var(--hitaya-mahogany)}
+body{background-color:var(--hitaya-mahogany)}
+body:before{background:linear-gradient(90deg,rgba(37,2,2,.88),rgba(37,2,2,.55) 42%,rgba(37,2,2,.78)),linear-gradient(180deg,rgba(37,2,2,.28),rgba(37,2,2,.68))}
+.scene-glow{background:radial-gradient(ellipse at 50% 42%,rgba(137,35,37,.08) 0%,rgba(37,2,2,.55) 100%)}
+.sidebar,.right-rail{border-color:rgba(255,202,208,.32);background:linear-gradient(180deg,rgba(37,2,2,.96),rgba(75,9,11,.91));box-shadow:0 12px 45px rgba(37,2,2,.58)}
+.brand-avatar{color:var(--hitaya-floral);border-color:var(--hitaya-pink);box-shadow:0 0 0 5px rgba(255,202,208,.12),0 0 28px rgba(241,2,34,.28);background:radial-gradient(circle at 35% 25%,var(--hitaya-berry),var(--hitaya-mahogany) 72%)}
+.brand-script{text-shadow:0 2px 16px rgba(241,2,34,.28)}
+.brand-script span,.merry span,.progress-chip b{color:var(--hitaya-pink)}
+.brand-rule,.eyebrow,.section-kicker,.side-card-title .section-kicker{color:var(--hitaya-pink);text-shadow:none}
+.brand-rule i{background:linear-gradient(90deg,transparent,var(--hitaya-pink))}
+.nav-link{color:var(--hitaya-floral)}
+.nav-link:hover{background:rgba(255,249,242,.08);border-color:rgba(255,202,208,.25)}
+.nav-link.active{background:linear-gradient(105deg,var(--hitaya-red),var(--hitaya-berry));border-color:var(--hitaya-pink);box-shadow:0 5px 18px rgba(241,2,34,.28);color:var(--hitaya-floral)}
+.nav-link em{color:var(--hitaya-pink);background:rgba(255,249,242,.1)}
+.merry,.hero-title-wrap h1{color:var(--hitaya-floral);text-shadow:0 2px 0 var(--hitaya-berry),0 0 24px rgba(241,2,34,.2)}
+.hero-title-wrap h1 span{color:var(--hitaya-pink)}
+.date-ribbon{border-color:var(--hitaya-pink);background:linear-gradient(90deg,var(--hitaya-berry),var(--hitaya-red),var(--hitaya-berry));box-shadow:0 5px 16px rgba(37,2,2,.6),0 0 15px rgba(241,2,34,.18);color:var(--hitaya-floral)}
+.date-ribbon span{color:var(--hitaya-pink)}
+.calendar-panel,.side-card,.profile-card{border-color:rgba(255,202,208,.3);background:linear-gradient(145deg,rgba(37,2,2,.91),rgba(83,13,15,.86));box-shadow:0 18px 55px rgba(37,2,2,.55),inset 0 0 25px rgba(255,202,208,.025)}
+.calendar-heading h2,.side-card-title h3,.about-heading h3,.dialog h2{color:var(--hitaya-floral);text-shadow:0 2px 9px rgba(37,2,2,.65)}
+.progress-chip{border-color:rgba(255,202,208,.3);background:rgba(37,2,2,.82);color:var(--hitaya-floral)}
+.muted,.calendar-note,.side-card p,.reward-caption{color:#F3DCDD}
+.doors .door{color:var(--hitaya-floral);border-color:rgba(255,202,208,.78);background:linear-gradient(145deg,#A83A40 0%,var(--hitaya-berry) 58%,var(--hitaya-mahogany) 100%);box-shadow:inset 0 0 0 2px rgba(255,202,208,.18),inset 0 -12px 18px rgba(37,2,2,.55),0 5px 12px rgba(37,2,2,.55)}
+.doors .door .num{text-shadow:0 2px 0 var(--hitaya-mahogany),0 3px 12px rgba(37,2,2,.65);color:var(--hitaya-floral)}
+.doors .door .state{color:var(--hitaya-pink)}
+.doors .door.is-future{filter:saturate(.78) brightness(.84)}
+.doors .door.is-missed{filter:grayscale(.55) brightness(.68)}
+.doors .door.is-open{background:linear-gradient(145deg,#6F2528,var(--hitaya-mahogany) 78%);border-color:var(--hitaya-pink)}
+.doors .door.is-open .state{color:#FFF9F2}
+.doors .door.is-today{border-color:var(--hitaya-pink);background:linear-gradient(145deg,#F10222,var(--hitaya-berry) 68%,var(--hitaya-mahogany));box-shadow:0 0 0 3px rgba(255,202,208,.22),0 0 22px 6px rgba(241,2,34,.26),inset 0 0 20px rgba(255,249,242,.08)}
+.doors .door.is-today .state{background:var(--hitaya-floral);color:var(--hitaya-mahogany)}
+.doors .door .gift-illustration{filter:drop-shadow(0 3px 5px rgba(37,2,2,.62))}
+.profile-progress{background:rgba(255,249,242,.13)}
+.profile-progress span{background:linear-gradient(90deg,var(--hitaya-red),var(--hitaya-pink))}
+.title-icon,.reward-art{background:linear-gradient(145deg,rgba(137,35,37,.5),rgba(37,2,2,.9));border-color:rgba(255,202,208,.32)}
+.clock-icon,.crown-art{color:var(--hitaya-pink)}
+.digits b{background:linear-gradient(180deg,var(--hitaya-berry),var(--hitaya-mahogany));border-color:rgba(255,202,208,.32);color:var(--hitaya-pink);text-shadow:0 0 16px rgba(241,2,34,.25)}
+.digits i,.clock-message,.countdown-foot span,.about-bottom,.side-arrow{color:var(--hitaya-pink)}
+.about-card{background:linear-gradient(145deg,rgba(37,2,2,.96),rgba(137,35,37,.76))}
+.dialog{border-color:rgba(255,202,208,.55);background:linear-gradient(145deg,var(--hitaya-berry),var(--hitaya-mahogany));box-shadow:0 25px 90px rgba(37,2,2,.8),0 0 30px rgba(241,2,34,.16)}
+.dialog p,.rank li{color:#F3DCDD}
+.dialog .section-kicker,.prize,.rank .n{color:var(--hitaya-pink)!important}
+.primary{background:linear-gradient(105deg,var(--hitaya-red),var(--hitaya-berry));border-color:var(--hitaya-pink)!important;box-shadow:0 5px 17px rgba(241,2,34,.22)}
+.ghost{background:rgba(255,249,242,.07);border-color:rgba(255,202,208,.34)!important;color:var(--hitaya-floral)}
+.ghost:hover{background:rgba(255,202,208,.13)}
+.rank li{background:rgba(255,249,242,.055);border-color:rgba(255,202,208,.16)}
+.rank .pts{color:var(--hitaya-pink)}
+.spinner{border-color:rgba(255,249,242,.22);border-top-color:var(--hitaya-pink)}
+.toast{border-color:rgba(255,202,208,.42);background:rgba(37,2,2,.96);color:var(--hitaya-floral)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
