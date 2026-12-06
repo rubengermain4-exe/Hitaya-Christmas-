@@ -188,3 +188,37 @@ body { min-height: 143vh; }
   .doors { grid-template-columns: repeat(11, minmax(0, 1fr)); }
   .doors .door { width: 86%; }
 }
+
+/* ==========================================================================
+   Hitaya Christmas — cadeaux sans cadre + suppression des 4 cartes de droite
+   ========================================================================== */
+.right-rail { display: none !important; }
+.layout { grid-template-columns: 205px minmax(0, 1fr) !important; }
+@media (max-width: 1180px) { .layout { grid-template-columns: 175px minmax(0, 1fr) !important; } }
+@media (max-width: 900px)  { .layout { grid-template-columns: 145px minmax(0, 1fr) !important; } }
+@media (max-width: 620px)  { .layout { grid-template-columns: none !important; } }
+
+/* Cadeaux : plus de cadre, de fond ni d'ombre autour */
+.doors .door,
+.doors .door.is-open,
+.doors .door.is-today,
+.doors .door.is-missed,
+.doors .door.is-future {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  animation: none;
+}
+.doors .door .num { text-shadow: 0 2px 6px #000c, 0 0 10px #0008; }
+.doors .door .state { text-shadow: 0 1px 4px #000c; }
+
+/* La case du jour reste repérable grâce à une lueur autour du cadeau */
+.doors .door.is-today .gift-illustration {
+  animation: giftGlow 2s ease-in-out infinite;
+}
+.doors .door.is-today .state { background: #ffe08a; color: #43101f; text-shadow: none; }
+@keyframes giftGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px #ffd56fcc) drop-shadow(0 3px 5px #09031388); }
+  50%      { filter: drop-shadow(0 0 14px #ffd56f) drop-shadow(0 0 22px #ffb33caa); }
+}
+.doors .door:focus-visible { outline-offset: 0; border-radius: 12px; }
