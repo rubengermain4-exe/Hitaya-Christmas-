@@ -289,3 +289,12 @@ body { min-height: 143vh; }
   .reward-item small { font-size: 10px; }
   .reward-caption { font-size: 11px; margin-top: 14px; }
 }
+
+/* Cadeaux : petite animation de montée au survol du curseur */
+.doors .door { transition: transform .22s cubic-bezier(.34,1.56,.64,1); will-change: transform; }
+.doors .door .gift-illustration { transition: transform .22s cubic-bezier(.34,1.56,.64,1), filter .22s ease; }
+@media (hover: hover) {
+  .doors .door:hover,
+  .doors .door.is-today:hover { transform: translateY(-9px); }
+  .doors .door:hover .gift-illustration { transform: scale(1.12); filter: drop-shadow(0 8px 8px #0009); }
+}
