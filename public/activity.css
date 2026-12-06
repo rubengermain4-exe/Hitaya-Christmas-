@@ -338,3 +338,43 @@ body { min-height: 143vh; }
   .cd-unit small { font-size: 8px; letter-spacing: 1.6px; text-transform: uppercase; color: #e6bfd6; font-weight: 700; }
   .clock-message { display: block; text-align: center; font-size: 12px; }
 }
+
+/* ==========================================================================
+   Mode démo
+   ========================================================================== */
+.demo-trigger { cursor: pointer; transition: transform .2s ease; }
+.demo-trigger:hover { transform: scale(1.05); }
+.demo-trigger:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 50%; }
+
+body.demo-mode .avatar-wrap img,
+body.demo-mode .avatar-wrap .initial {
+  border-color: #ffd56f !important;
+  box-shadow: 0 0 0 5px #ffb33c55, 0 0 22px #ffb33caa !important;
+}
+body.demo-mode .avatar-wrap::after {
+  content: "DÉMO";
+  position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+  padding: 3px 9px; border-radius: 20px;
+  background: #ffe08a; color: #43101f;
+  font-size: 10px; font-weight: 900; letter-spacing: 1px; line-height: 1;
+  box-shadow: 0 2px 8px #0008;
+}
+
+.demo-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 15;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 12px;
+  max-width: calc(100% - 24px); padding: 10px 14px; border-radius: 16px;
+  border: 1px solid #ffd56f88;
+  background: linear-gradient(145deg, rgba(48,20,8,.94), rgba(30,10,32,.94));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 35px #000a, 0 0 22px #ffb33c44;
+  font-size: 12px;
+}
+.demo-bar[hidden] { display: none; }
+.demo-badge { padding: 5px 10px; border-radius: 20px; background: #ffe08a; color: #43101f; font-size: 10px; font-weight: 900; letter-spacing: 1px; white-space: nowrap; }
+.demo-date { font-weight: 800; white-space: nowrap; }
+.demo-hint { font-size: 10px; color: #e8c7a0; }
+.demo-bar button { border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 12px; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+.demo-bar button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.5); }
+body.demo-mode .layout { padding-bottom: 70px; }
+body.demo-mode .toast { bottom: 84px; }

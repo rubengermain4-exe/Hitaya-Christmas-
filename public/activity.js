@@ -11,6 +11,94 @@
   let toastTimer = null;
   let refreshTimer = null;
 
+  /* ---------- Mode démo : 100 % local, rien n'est envoyé au serveur ---------- */
+  const DEMO_REWARDS = [
+    { label: '250 points casino', type: 'points', points: 250, weight: 700000 },
+    { label: '500 points casino', type: 'points', points: 500, weight: 200000 },
+    { label: '1 000 points casino', type: 'points', points: 1000, weight: 99125 },
+    { label: 'Décoration (4,99 €)', type: 'physical', weight: 500 },
+    { label: 'Nitro (9,99 €)', type: 'physical', weight: 200 },
+    { label: '200 Robux', type: 'physical', weight: 100 },
+    { label: '500 Robux', type: 'physical', weight: 50 },
+    { label: '800 Robux', type: 'physical', weight: 20 },
+    { label: 'Nitro (99,99 €)', type: 'physical', weight: 5 }
+  ];
+  let demo = null;   // null = mode normal ; sinon { day, claimed, points, history, clockEnd, real }
+
+  function demoBounds() {
+    const days = demo.real.calendar.days;
+    return { first: days[0].day, last: days[days.length - 1].day };
+  }
+  function demoRoll() {
+    let r = Math.random() * 1000000;
+    for (const reward of DEMO_REWARDS) { if (r < reward.weight) return reward; r -= reward.weight; }
+    return DEMO_REWARDS[0];
+  }
+  function demoRender() {
+    const { first, last } = demoBounds();
+    const before = demo.day < first, after = demo.day > last, inPeriod = !before && !after;
+    const days = demo.real.calendar.days.map((d) => ({ day: d.day, claimed: Object.prototype.hasOwnProperty.call(demo.claimed, d.day), reward: demo.claimed[d.day] || null }));
+    calendar = {
+      days,
+      status: { month: 12, year: demo.real.calendar.status.year, before, after, inPeriod, availableDay: inPeriod ? demo.day : null },
+      nextOpenAt: (before || (inPeriod && demo.day < last)) ? demo.clockEnd : null,
+      history: demo.history.slice()
+    };
+    me = { user: demo.real.me.user, profile: Object.assign({}, demo.real.me.profile, { points: demo.points }) };
+    renderUser(); renderDoors(); tick();
+    $('#demo-date').textContent = before ? 'Veille de l’événement' : after ? 'Événement terminé' : 'Jour simulé : ' + demo.day + ' ' + MONTHS[11];
+    $('#demo-next').disabled = after;
+  }
+  function demoReset() {
+    demo.day = demoBounds().first;
+    demo.claimed = {}; demo.points = 0; demo.history = [];
+    demo.clockEnd = Date.now() + 86400000;
+    demoRender();
+  }
+  function demoNext() {
+    if (!demo || demo.day > demoBounds().last) return;
+    demo.day += 1;
+    demo.clockEnd = Date.now() + 86400000;
+    demoRender();
+  }
+  function demoClaim(day) {
+    const roll = demoRoll();
+    demo.claimed[day] = roll.label;
+    if (roll.type === 'points') demo.points += roll.points;
+    demo.history.push({ day, reward_label: roll.label });
+    return roll;
+  }
+  function enterDemo() {
+    if (demo || !calendar || !me || !calendar.days.length) return;
+    demo = { day: calendar.days[0].day, claimed: {}, points: 0, history: [], clockEnd: Date.now() + 86400000, real: { me, calendar } };
+    document.body.classList.add('demo-mode');
+    $('#demo-bar').hidden = false;
+    demoRender();
+    toast('Mode démo activé : tout est simulé, rien n’est enregistré.');
+  }
+  function exitDemo() {
+    if (!demo) return;
+    const real = demo.real;
+    demo = null;
+    document.body.classList.remove('demo-mode');
+    $('#demo-bar').hidden = true;
+    me = real.me; calendar = real.calendar;
+    renderUser(); renderDoors(); tick();
+    load().catch(() => {});
+    toast('Mode démo quitté. Tu retrouves ton vrai calendrier.');
+  }
+  function askDemo() {
+    if (!calendar || !me) return;
+    const leaving = !!demo;
+    $('#demo-title').textContent = leaving ? 'Quitter le mode démo ?' : 'Entrer en mode démo ?';
+    $('#demo-text').textContent = leaving
+      ? 'La simulation sera effacée et tu retrouveras ton vrai calendrier, tel que tu l’as laissé.'
+      : 'Tu pourras faire passer les jours et ouvrir les cases pour tester le calendrier. Tout est simulé : aucune vraie récompense, aucun point et aucune ouverture ne sont enregistrés.';
+    $('#demo-yes').textContent = leaving ? 'Quitter la démo' : '🧪 Entrer en mode démo';
+    $('#demo-no').textContent = leaving ? 'Rester en démo' : 'Annuler';
+    openModal($('#demo-dialog'));
+  }
+
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg;
@@ -173,6 +261,7 @@
   }
 
   async function load() {
+    if (demo) return; // la démo reste isolée des vraies données
     const [m, c] = await Promise.all([api('/api/me'), api('/api/calendar')]);
     me = m; calendar = c;
     renderUser(); renderDoors(); tick();
@@ -190,6 +279,17 @@
     const day = pendingDay;
     const yes = $('#confirm-yes'); yes.disabled = true;
     try {
+      if (demo) {
+        const roll = demoClaim(day);
+        closeModal($('#confirm'));
+        $('#reward-prize').textContent = roll.label;
+        $('#reward-note').textContent = roll.type === 'physical'
+          ? 'Simulation : dans le vrai calendrier, un membre de l’équipe te contacterait pour te remettre ce lot. Rien n’est enregistré.'
+          : 'Mode démo : tu as ' + fmtInt(demo.points) + ' points casino fictifs. Rien n’est enregistré.';
+        openModal($('#reward'));
+        demoRender();
+        return;
+      }
       const r = await api('/api/claim', { method: 'POST', body: JSON.stringify({ day }) });
       closeModal($('#confirm'));
       $('#reward-prize').textContent = r.reward;
@@ -234,13 +334,26 @@
     $('#reward-close').addEventListener('click', () => closeModal($('#reward')));
     $('#board-close').addEventListener('click', () => closeModal($('#board')));
     $('#nav-board').addEventListener('click', () => { setActiveNav('nav-board'); openBoard(); });
+    // Clic sur la photo de profil : entrer / quitter le mode démo (avec confirmation)
+    for (const el of [$('.avatar-wrap'), $('#mobile-avatar')].filter(Boolean)) {
+      el.classList.add('demo-trigger');
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.title = 'Mode démo';
+      el.addEventListener('click', askDemo);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); askDemo(); } });
+    }
+    $('#demo-no').addEventListener('click', () => closeModal($('#demo-dialog')));
+    $('#demo-yes').addEventListener('click', () => { closeModal($('#demo-dialog')); if (demo) exitDemo(); else enterDemo(); });
+    $('#demo-next').addEventListener('click', demoNext);
+    $('#demo-reset').addEventListener('click', () => { if (demo) { demoReset(); toast('Démo réinitialisée.'); } });
     $('#nav-calendar').addEventListener('click', () => { setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); $('#rewards-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      for (const id of ['#confirm', '#reward', '#board']) closeModal($(id));
+      for (const id of ['#confirm', '#reward', '#board', '#demo-dialog']) closeModal($(id));
     });
-    for (const id of ['#confirm', '#reward', '#board']) {
+    for (const id of ['#confirm', '#reward', '#board', '#demo-dialog']) {
       $(id).addEventListener('click', (e) => { if (e.target === $(id)) closeModal($(id)); });
     }
   }
