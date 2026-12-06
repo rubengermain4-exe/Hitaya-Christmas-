@@ -233,3 +233,15 @@ body { min-height: 143vh; }
 
 /* La carte « À propos » a été retirée : on garde les flocons en bas du panneau */
 .right-snow { margin-top: auto; }
+
+/* Colonne de droite : panneau vitré (comme le menu de gauche) pour rester lisible sur le fond clair */
+.right-rail {
+  background: linear-gradient(180deg, rgba(17,7,31,.7), rgba(18,7,27,.6)) !important;
+  border: 1px solid rgba(255,179,216,.28) !important;
+  box-shadow: 0 12px 45px #08030d66 !important;
+  backdrop-filter: blur(13px) !important;
+  -webkit-backdrop-filter: blur(13px) !important;
+  border-radius: 19px !important;
+  padding-left: 14px;
+  padding-right: 14px;
+}
