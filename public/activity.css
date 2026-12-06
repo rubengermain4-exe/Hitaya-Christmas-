@@ -155,3 +155,50 @@ body:before{background:linear-gradient(90deg,rgba(37,2,2,.88),rgba(37,2,2,.55) 4
 .spinner{border-color:rgba(255,249,242,.22);border-top-color:var(--hitaya-pink)}
 .toast{border-color:rgba(255,202,208,.42);background:rgba(37,2,2,.96);color:var(--hitaya-floral)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* HITAYA CHRISTMAS — équilibrage violet / prune */
+:root{
+  --night:#160D25;
+  --panel:rgba(25,14,42,.93);
+  --panel2:rgba(55,31,77,.90);
+  --pink:#FFCAD0;
+  --pink2:#E8D8F5;
+  --red:#F10222;
+  --gold:#FFCAD0;
+  --snow:#FFF9F2;
+  --muted:#D9CBE8;
+  --line:rgba(220,190,242,.27);
+  --hitaya-violet:#321B4A;
+  --hitaya-violet2:#4B2868;
+  --hitaya-lavender:#C9A7E8;
+}
+body{background-color:#160D25}
+body:before{background:linear-gradient(90deg,rgba(13,7,24,.88),rgba(25,12,42,.56) 42%,rgba(15,7,27,.76)),linear-gradient(180deg,rgba(15,8,27,.24),rgba(13,6,23,.64))}
+.scene-glow{background:radial-gradient(ellipse at 50% 42%,rgba(124,76,160,.18) 0%,rgba(17,8,30,.58) 100%)}
+.sidebar,.right-rail{border-color:rgba(201,167,232,.28);background:linear-gradient(180deg,rgba(25,14,42,.96),rgba(35,18,53,.92));box-shadow:0 12px 45px rgba(8,3,17,.62)}
+.brand-avatar{border-color:var(--hitaya-lavender);box-shadow:0 0 0 5px rgba(201,167,232,.13),0 0 28px rgba(124,76,160,.30);background:radial-gradient(circle at 35% 25%,#754D91,#1A102B 72%)}
+.brand-script{text-shadow:0 2px 16px rgba(124,76,160,.42)}
+.brand-rule i{background:linear-gradient(90deg,transparent,var(--hitaya-lavender))}
+.nav-link:hover{background:rgba(201,167,232,.10);border-color:rgba(201,167,232,.25)}
+.nav-link.active{background:linear-gradient(105deg,#56336F,#39214F);border-color:var(--hitaya-lavender);box-shadow:0 5px 18px rgba(85,51,111,.38)}
+.hero-title-wrap h1{text-shadow:0 4px 0 #321B4A,0 0 25px rgba(124,76,160,.38),0 0 55px rgba(124,76,160,.22)}
+.date-ribbon{border-color:rgba(255,202,208,.72);background:linear-gradient(90deg,#321B4A,#68427F,#321B4A);box-shadow:0 5px 16px rgba(8,3,17,.55),0 0 15px rgba(124,76,160,.24)}
+.calendar-panel,.side-card,.profile-card{border-color:rgba(201,167,232,.30);background:linear-gradient(145deg,rgba(25,14,42,.95),rgba(55,31,77,.86));box-shadow:0 18px 55px rgba(8,3,17,.58),inset 0 0 25px rgba(201,167,232,.035)}
+.progress-chip{border-color:rgba(201,167,232,.30);background:rgba(31,18,48,.88)}
+.doors .door{border-color:rgba(201,167,232,.68);background:linear-gradient(145deg,#68427F 0%,#45275F 52%,#21132F 100%);box-shadow:inset 0 0 0 2px rgba(255,202,208,.15),inset 0 -12px 18px rgba(13,6,23,.48),0 5px 12px rgba(8,3,17,.55)}
+.doors .door .num{text-shadow:0 2px 0 #21132F,0 3px 12px rgba(8,3,17,.65)}
+.doors .door .state{color:#F2E6FA}
+.doors .door.is-open{background:linear-gradient(145deg,#65477A,#39234F 78%);border-color:#C9A7E8}
+.doors .door.is-today{border-color:#FFCAD0;background:linear-gradient(145deg,#7A3150,#56336F 58%,#21132F);box-shadow:0 0 0 3px rgba(255,202,208,.16),0 0 22px 6px rgba(124,76,160,.34),inset 0 0 20px rgba(255,249,242,.07)}
+.doors .door.is-today .state{background:#FFF9F2;color:#321B4A}
+.calendar-note{border-color:rgba(201,167,232,.28);background:rgba(25,14,42,.84)}
+.profile-progress span{background:linear-gradient(90deg,#7C4C9F,#FFCAD0)}
+.title-icon,.reward-art{background:linear-gradient(145deg,rgba(104,66,127,.58),rgba(25,14,42,.94));border-color:rgba(201,167,232,.32)}
+.clock-icon,.crown-art,.digits i,.clock-message,.countdown-foot span,.about-bottom,.side-arrow{color:var(--hitaya-lavender)}
+.digits b{background:linear-gradient(180deg,#56336F,#21132F);border-color:rgba(201,167,232,.32);color:#FFCAD0;text-shadow:0 0 16px rgba(124,76,160,.30)}
+.about-card{background:linear-gradient(145deg,rgba(25,14,42,.97),rgba(75,45,99,.82))}
+.dialog{border-color:rgba(201,167,232,.55);background:linear-gradient(145deg,#4B2868,#1A102B);box-shadow:0 25px 90px rgba(8,3,17,.8),0 0 30px rgba(124,76,160,.22)}
+.primary{background:linear-gradient(105deg,#68427F,#45275F);border-color:#FFCAD0!important;box-shadow:0 5px 17px rgba(85,51,111,.32)}
+.ghost{background:rgba(201,167,232,.08);border-color:rgba(201,167,232,.34)!important;color:#FFF9F2}
+.ghost:hover{background:rgba(201,167,232,.15)}
+.toast{border-color:rgba(201,167,232,.42);background:rgba(25,14,42,.97);color:#FFF9F2}

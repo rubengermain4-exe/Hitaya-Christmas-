@@ -13,3 +13,11 @@ body{background-image:linear-gradient(145deg,rgba(37,2,2,.97),rgba(137,35,37,.88
 a{color:#FFCAD0}
 header,main,section,.card{border-color:rgba(255,202,208,.3)}
 button,.button{background:linear-gradient(100deg,#F10222,#892325);color:#FFF9F2;border-color:#FFCAD0}
+
+/* HITAYA CHRISTMAS — identité violet prune */
+:root{--bg:#160D25;--panel:#21132F;--panel2:#39214F;--text:#FFF9F2;--muted:#D9CBE8;--accent:#D9B8F0;--line:#684A7D}
+body{background:radial-gradient(ellipse at 50% -20%,#56336F 0,transparent 58%),#160D25;color:#FFF9F2}
+header,.content{background:linear-gradient(145deg,rgba(57,33,79,.96),rgba(25,14,42,.97));border-color:rgba(201,167,232,.3)}
+.content h2{color:#FFCAD0}
+.nav a,.back,.content a,footer a{color:#D9B8F0}
+button,.button{background:linear-gradient(100deg,#68427F,#39214F);border-color:#FFCAD0}
