@@ -175,12 +175,12 @@
 }
 
 /* Hitaya Christmas — interface réduite de 50 % (toutes tailles de fenêtre) */
-html { zoom: 0.5; }
-body { min-height: 200vh; }
-.layout { min-height: 200vh; max-width: none; }
-.sidebar, .right-rail { min-height: calc(200vh - 28px); }
-.overlay { height: 200vh; }
-.dialog, .dialog.wide, .dialog.small { max-height: calc(200vh - 12px); }
+html { zoom: 0.7; }
+body { min-height: 143vh; }
+.layout { min-height: 143vh; max-width: none; }
+.sidebar, .right-rail { min-height: calc(143vh - 28px); }
+.overlay { height: 143vh; }
+.dialog, .dialog.wide, .dialog.small { max-height: calc(143vh - 12px); }
 @media (max-width: 620px) and (max-height: 300px) {
   .sidebar, .right-rail { min-height: 0; }
 }
