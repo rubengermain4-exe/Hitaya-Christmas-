@@ -378,3 +378,31 @@ body.demo-mode .avatar-wrap::after {
 .demo-bar button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.5); }
 body.demo-mode .layout { padding-bottom: 70px; }
 body.demo-mode .toast { bottom: 84px; }
+
+/* ==========================================================================
+   Classement (barème 1-9 pts) et « Mes récompenses »
+   ========================================================================== */
+.board-note { margin: 0 0 4px; font-size: 11px; color: #e6bfd6; line-height: 1.5; }
+.rank li.me { background: rgba(255,77,140,.16); border-color: #ff8bb5aa; }
+.rank li.me .who { color: #fff; }
+.rank li.me .pts { color: #ffd36b; font-weight: 800; }
+
+.rewards-summary { display: flex; justify-content: center; gap: 26px; margin: 14px 0 4px; padding: 10px 0; border-top: 1px solid #ffffff14; border-bottom: 1px solid #ffffff14; }
+.rewards-summary div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.rewards-summary b { font-size: 24px; color: #ff8fba; font-variant-numeric: tabular-nums; }
+.rewards-summary span { font-size: 8px; letter-spacing: 1.2px; color: #cdb8d4; }
+
+.rewards-list { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; max-height: 40vh; overflow: auto; text-align: left; }
+.rewards-list li { display: flex; align-items: center; gap: 12px; padding: 9px 11px; border-radius: 12px; background: #ffffff0a; border: 1px solid #ffffff12; }
+.rewards-list li.empty { display: block; text-align: center; color: #d9bfd5; font-size: 12px; padding: 18px 12px; }
+.rewards-list img { width: 44px; height: 44px; object-fit: contain; flex: none; filter: drop-shadow(0 3px 5px #0009); }
+.rl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rl-main b { font-size: 13px; }
+.rl-main span { font-size: 11px; color: #d9bfd5; }
+.rl-pts { flex: none; padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; color: #ffd36b; background: #ffd36b18; border: 1px solid #ffd36b44; white-space: nowrap; }
+
+.rank-scale-box { text-align: left; font-size: 11px; color: #e8d3e4; margin-top: 4px; }
+.rank-scale-box summary { cursor: pointer; color: #ffb0d1; font-weight: 700; padding: 4px 0; }
+.rank-scale-box ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.rank-scale-box li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 9px; border-radius: 8px; background: #ffffff08; }
+.rank-scale-box li b { color: #ffd36b; }

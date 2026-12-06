@@ -11,17 +11,35 @@
   let toastTimer = null;
   let refreshTimer = null;
 
+  /* ---------- Barème du classement (même table que le serveur : src/db/rewards.js) ---------- */
+  const REWARD_META = {
+    points_250:  { label: '250 points casino',   icon: 'casino',     casino: 250, rank: 1 },
+    points_500:  { label: '500 points casino',   icon: 'casino',     casino: 500, rank: 2 },
+    points_1000: { label: '1 000 points casino', icon: 'casino',     casino: 1000, rank: 3 },
+    decoration:  { label: 'Décoration (4,99 €)', icon: 'decoration', rank: 4 },
+    nitro_999:   { label: 'Nitro (9,99 €)',      icon: 'nitro',      rank: 5 },
+    robux_200:   { label: '200 Robux',           icon: 'robux',      rank: 6 },
+    robux_500:   { label: '500 Robux',           icon: 'robux',      rank: 7 },
+    robux_800:   { label: '800 Robux',           icon: 'robux',      rank: 8 },
+    nitro_9999:  { label: 'Nitro (99,99 €)',     icon: 'nitro',      rank: 9 }
+  };
+  function metaOf(entry) {
+    if (entry.reward_id && REWARD_META[entry.reward_id]) return REWARD_META[entry.reward_id];
+    return Object.values(REWARD_META).find((m) => m.label === entry.reward_label) || { icon: 'casino', rank: 0 };
+  }
+  const ptsText = (n) => n + ' pt' + (n > 1 ? 's' : '');
+
   /* ---------- Mode démo : 100 % local, rien n'est envoyé au serveur ---------- */
   const DEMO_REWARDS = [
-    { label: '250 points casino', type: 'points', points: 250, weight: 700000 },
-    { label: '500 points casino', type: 'points', points: 500, weight: 200000 },
-    { label: '1 000 points casino', type: 'points', points: 1000, weight: 99125 },
-    { label: 'Décoration (4,99 €)', type: 'physical', weight: 500 },
-    { label: 'Nitro (9,99 €)', type: 'physical', weight: 200 },
-    { label: '200 Robux', type: 'physical', weight: 100 },
-    { label: '500 Robux', type: 'physical', weight: 50 },
-    { label: '800 Robux', type: 'physical', weight: 20 },
-    { label: 'Nitro (99,99 €)', type: 'physical', weight: 5 }
+    { id: 'points_250', label: '250 points casino', type: 'points', points: 250, weight: 700000 },
+    { id: 'points_500', label: '500 points casino', type: 'points', points: 500, weight: 200000 },
+    { id: 'points_1000', label: '1 000 points casino', type: 'points', points: 1000, weight: 99125 },
+    { id: 'decoration', label: 'Décoration (4,99 €)', type: 'physical', weight: 500 },
+    { id: 'nitro_999', label: 'Nitro (9,99 €)', type: 'physical', weight: 200 },
+    { id: 'robux_200', label: '200 Robux', type: 'physical', weight: 100 },
+    { id: 'robux_500', label: '500 Robux', type: 'physical', weight: 50 },
+    { id: 'robux_800', label: '800 Robux', type: 'physical', weight: 20 },
+    { id: 'nitro_9999', label: 'Nitro (99,99 €)', type: 'physical', weight: 5 }
   ];
   let demo = null;   // null = mode normal ; sinon { day, claimed, points, history, clockEnd, real }
 
@@ -61,11 +79,14 @@
     demo.clockEnd = Date.now() + 86400000;
     demoRender();
   }
+  function demoScore() {
+    return demo.history.reduce((sum, h) => sum + metaOf(h).rank, 0);
+  }
   function demoClaim(day) {
     const roll = demoRoll();
     demo.claimed[day] = roll.label;
     if (roll.type === 'points') demo.points += roll.points;
-    demo.history.push({ day, reward_label: roll.label });
+    demo.history.push({ day, reward_id: roll.id, reward_label: roll.label, reward_type: roll.type });
     return roll;
   }
   function enterDemo() {
@@ -269,7 +290,7 @@
 
   /* ---------- Fenêtres ---------- */
   function openModal(el) { el.hidden = false; const b = el.querySelector('button.primary'); if (b) b.focus(); }
-  function closeModal(el) { el.hidden = true; }
+  function closeModal(el) { el.hidden = true; if (el.id === 'board' || el.id === 'rewards-dialog') setActiveNav('nav-calendar'); }
   function askOpen(day) {
     pendingDay = day;
     $('#confirm-text').textContent = 'La case du ' + dateLabel(day) + ' contient une surprise. Tu ne pourras l’ouvrir qu’une seule fois.';
@@ -286,6 +307,7 @@
         $('#reward-note').textContent = roll.type === 'physical'
           ? 'Simulation : dans le vrai calendrier, un membre de l’équipe te contacterait pour te remettre ce lot. Rien n’est enregistré.'
           : 'Mode démo : tu as ' + fmtInt(demo.points) + ' points casino fictifs. Rien n’est enregistré.';
+        $('#reward-note').textContent += ' +' + ptsText(metaOf({ reward_id: roll.id }).rank) + ' au classement.';
         openModal($('#reward'));
         demoRender();
         return;
@@ -296,6 +318,7 @@
       $('#reward-note').textContent = r.type === 'physical'
         ? 'Un membre de l’équipe te contactera pour te remettre ton lot. Pense à garder tes messages privés ouverts.'
         : 'Tu as maintenant ' + fmtInt(r.balance) + ' points casino.';
+      if (r.rank) $('#reward-note').textContent += ' +' + ptsText(r.rank) + ' au classement.';
       openModal($('#reward'));
       await load();
     } catch (e) {
@@ -307,19 +330,78 @@
   async function openBoard() {
     const list = $('#rank');
     list.textContent = '';
+    let rows = [];
     try {
-      const { rows } = await api('/api/leaderboard');
-      if (!rows.length) { const li = document.createElement('li'); li.textContent = 'Personne n’a encore ouvert de case. Sois le premier !'; list.append(li); }
-      rows.forEach((row, i) => {
-        const li = document.createElement('li');
-        const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
-        const who = document.createElement('span'); who.className = 'who'; who.textContent = row.username;
-        const pts = document.createElement('span'); pts.className = 'pts';
-        pts.textContent = fmtInt(row.points) + ' pts · ' + row.opened + ' case' + (row.opened > 1 ? 's' : '');
-        li.append(n, who, pts); list.append(li);
-      });
-    } catch (e) { toast(e.message); return; }
+      rows = (await api('/api/leaderboard')).rows || [];
+    } catch (e) {
+      if (!demo) { toast(e.message); return; }   // en démo, on peut très bien afficher le classement sans les vrais joueurs
+    }
+    const myId = me && me.user && me.user.id;
+    if (demo) {
+      // Démo : ton score fictif remplace ta vraie ligne et se compare aux vrais joueurs.
+      rows = rows.filter((r) => !(myId && r.user_id === myId));
+      rows.push({ user_id: myId || 'demo', username: me.user.username, score: demoScore(), opened: Object.keys(demo.claimed).length });
+      rows.sort((a, b) => (b.score - a.score) || (b.opened - a.opened) || String(a.username).localeCompare(String(b.username), 'fr', { sensitivity: 'base' }));
+      rows = rows.slice(0, 20);
+    }
+    $('#board-note').textContent = demo
+      ? '🧪 Démo : ton score fictif est comparé aux vrais joueurs. Rien n’est enregistré.'
+      : 'Chaque récompense rapporte de 1 à 9 points de classement selon sa valeur.';
+    if (!rows.length) { const li = document.createElement('li'); li.textContent = 'Personne n’a encore ouvert de case. Sois le premier !'; list.append(li); }
+    rows.forEach((row, i) => {
+      const li = document.createElement('li');
+      const mine = demo ? row.user_id === (myId || 'demo') : !!(myId && row.user_id === myId);
+      if (mine) li.className = 'me';
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+      const who = document.createElement('span'); who.className = 'who'; who.textContent = row.username + (mine ? (demo ? ' (toi · démo)' : ' (toi)') : '');
+      const pts = document.createElement('span'); pts.className = 'pts';
+      pts.textContent = fmtInt(row.score) + ' pts · ' + row.opened + ' case' + (row.opened > 1 ? 's' : '');
+      li.append(n, who, pts); list.append(li);
+    });
     openModal($('#board'));
+  }
+
+  /* ---------- Mes récompenses (reçues) ---------- */
+  function openRewards() {
+    const history = ((calendar && calendar.history) || []).slice().sort((a, b) => b.day - a.day);
+    const total = history.reduce((sum, h) => sum + metaOf(h).rank, 0);
+    const casino = history.reduce((sum, h) => sum + (metaOf(h).casino || 0), 0);
+    $('#rewards-note').textContent = demo ? '🧪 Démo : ces récompenses sont fictives et ne sont pas enregistrées.' : '';
+    $('#rewards-note').hidden = !demo;
+    $('#rw-count').textContent = String(history.length);
+    $('#rw-rank').textContent = fmtInt(total);
+    $('#rw-casino').textContent = fmtInt(casino);
+    const list = $('#rewards-list');
+    list.textContent = '';
+    if (!history.length) {
+      const li = document.createElement('li'); li.className = 'empty';
+      li.textContent = 'Tu n’as pas encore reçu de récompense. Ouvre la case du jour pour commencer !';
+      list.append(li);
+    }
+    for (const h of history) {
+      const m = metaOf(h);
+      const li = document.createElement('li');
+      const img = document.createElement('img'); img.src = '/assets/rewards/' + m.icon + '.webp'; img.alt = ''; img.width = 44; img.height = 44;
+      const main = document.createElement('div'); main.className = 'rl-main';
+      const b = document.createElement('b'); b.textContent = h.reward_label;
+      const sp = document.createElement('span'); sp.textContent = 'Case du ' + dateLabel(h.day);
+      main.append(b, sp);
+      const pts = document.createElement('span'); pts.className = 'rl-pts'; pts.textContent = '+' + ptsText(m.rank);
+      li.append(img, main, pts);
+      list.append(li);
+    }
+    openModal($('#rewards-dialog'));
+  }
+  // Barème affiché dans « Mes récompenses »
+  function renderScale() {
+    const ul = $('#rank-scale');
+    if (!ul || ul.childElementCount) return;
+    for (const m of Object.values(REWARD_META)) {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = m.label;
+      const b = document.createElement('b'); b.textContent = ptsText(m.rank);
+      li.append(a, b); ul.append(li);
+    }
   }
 
   /* ---------- Navigation visuelle ---------- */
@@ -348,12 +430,14 @@
     $('#demo-next').addEventListener('click', demoNext);
     $('#demo-reset').addEventListener('click', () => { if (demo) { demoReset(); toast('Démo réinitialisée.'); } });
     $('#nav-calendar').addEventListener('click', () => { setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); $('#rewards-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); openRewards(); });
+    $('#rewards-close').addEventListener('click', () => closeModal($('#rewards-dialog')));
+    renderScale();
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      for (const id of ['#confirm', '#reward', '#board', '#demo-dialog']) closeModal($(id));
+      for (const id of ['#confirm', '#reward', '#board', '#rewards-dialog', '#demo-dialog']) closeModal($(id));
     });
-    for (const id of ['#confirm', '#reward', '#board', '#demo-dialog']) {
+    for (const id of ['#confirm', '#reward', '#board', '#rewards-dialog', '#demo-dialog']) {
       $(id).addEventListener('click', (e) => { if (e.target === $(id)) closeModal($(id)); });
     }
   }

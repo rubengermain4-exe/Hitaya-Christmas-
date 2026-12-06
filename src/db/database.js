@@ -124,16 +124,19 @@ function getCalendar(guildId, userId, year, startDay=10, endDay=31) {
   });
 }
 function getProfile(guildId,userId) { return getUser.get(guildId,userId) || null; }
+// Points de classement : 1 à 9 selon la récompense gagnée (voir `rank` dans rewards.js).
+// Les identifiants viennent de rewards.js (constantes), jamais de l'utilisateur.
+const RANK_CASE = 'CASE c.reward_id ' + rewards.map(r => `WHEN '${r.id}' THEN ${Number(r.rank) || 0}`).join(' ') + ' ELSE 0 END';
 function getLeaderboard(guildId,year,limit=10) {
-  return db.prepare(`SELECT u.user_id,u.username,u.avatar,u.points,COUNT(c.id) AS opened
+  return db.prepare(`SELECT u.user_id,u.username,u.avatar,u.points,COUNT(c.id) AS opened,COALESCE(SUM(${RANK_CASE}),0) AS score
     FROM users u LEFT JOIN claims c ON c.guild_id=u.guild_id AND c.user_id=u.user_id AND c.event_year=?
-    WHERE u.guild_id=? GROUP BY u.guild_id,u.user_id ORDER BY u.points DESC,opened DESC LIMIT ?`).all(year,guildId,limit);
+    WHERE u.guild_id=? GROUP BY u.guild_id,u.user_id ORDER BY score DESC,opened DESC,u.username COLLATE NOCASE ASC LIMIT ?`).all(year,guildId,limit);
 }
 function getPrizeStats(guildId,year) {
   return db.prepare(`SELECT reward_id,reward_label,COUNT(*) AS count FROM prize_wins WHERE guild_id=? AND event_year=? GROUP BY reward_id,reward_label`).all(guildId,year);
 }
 function getClaimHistory(guildId,userId,year) {
-  return db.prepare('SELECT day,reward_label,reward_type,created_at FROM claims WHERE guild_id=? AND user_id=? AND event_year=? ORDER BY day').all(guildId,userId,year);
+  return db.prepare('SELECT day,reward_id,reward_label,reward_type,created_at FROM claims WHERE guild_id=? AND user_id=? AND event_year=? ORDER BY day').all(guildId,userId,year);
 }
 function getStockStatus(guildId,year) {
   return db.prepare('SELECT reward_id,stock_limit,awarded,(stock_limit-awarded) AS remaining FROM reward_stocks WHERE guild_id=? AND event_year=? ORDER BY reward_id').all(guildId,year);

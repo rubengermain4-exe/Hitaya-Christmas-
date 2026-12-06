@@ -108,7 +108,7 @@ app.post('/api/claim',requireAuth,async(req,res)=>{
   const u=req.user;
   const result=claimDay({guildId:config.guildId,userId:u.id,username:u.username,avatar:u.avatar,year:config.eventYear,day,stockConfig:config.stocks});
   if(!result.ok)return res.status(409).json({error:'Tu as déjà ouvert cette case.'});
-  res.json({ok:true,reward:result.reward.label,points:result.points,balance:result.balance,type:result.reward.type});
+  res.json({ok:true,reward:result.reward.label,points:result.points,balance:result.balance,type:result.reward.type,rank:result.reward.rank});
 });
 app.get('/api/activity-config',(req,res)=>res.json({clientId:config.clientId}));
 app.post('/api/token',async(req,res)=>{

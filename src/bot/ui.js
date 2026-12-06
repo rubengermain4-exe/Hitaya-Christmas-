@@ -114,7 +114,7 @@ function profilePanel(guildId,userId) {
 }
 function leaderboardPanel(guildId) {
   const rows=getLeaderboard(guildId,config.eventYear,10);
-  const body=rows.length ? rows.map((r,i)=>`${i+1}. **${r.username}** — ${r.points.toLocaleString('fr-FR')} pts · ${r.opened}/22 cases`).join('\n') : 'Le classement apparaîtra après les premières ouvertures.';
+  const body=rows.length ? rows.map((r,i)=>`${i+1}. **${r.username}** — ${r.score.toLocaleString('fr-FR')} pts · ${r.opened}/22 cases`).join('\n') : 'Le classement apparaîtra après les premières ouvertures.';
   const c=container();
   c.addTextDisplayComponents(text('# 🏆 Classement Hitaya\n' + body));
   c.addActionRowComponents(new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('hitaya:home').setLabel('Retour').setStyle(ButtonStyle.Secondary)));
