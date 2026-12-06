@@ -17,6 +17,8 @@ app.use(session({
   resave:false,saveUninitialized:false,
   cookie:{httpOnly:true,sameSite:'lax',secure:config.nodeEnv==='production',maxAge:7*24*60*60*1000}
 }));
+app.get('/terms',(req,res)=>res.sendFile(path.resolve('./public/terms.html')));
+app.get('/privacy',(req,res)=>res.sendFile(path.resolve('./public/privacy.html')));
 app.get('/',(req,res,next)=>req.query.frame_id?res.sendFile(path.resolve('./public/activity.html')):next());
 app.use(express.static(path.resolve('./public')));
 

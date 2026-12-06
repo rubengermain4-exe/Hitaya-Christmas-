@@ -1,0 +1,15 @@
+HITAYA CHRISTMAS — pages légales
+
+Fichiers à intégrer à la racine du projet :
+- public/terms.html
+- public/privacy.html
+- public/legal.css
+- src/web/server.js (version modifiée avec les routes /terms et /privacy)
+
+Installation : décompresser cette archive à la racine du projet et accepter le remplacement de src/web/server.js. Les autres fichiers du projet ne sont pas modifiés.
+
+Après déploiement, les pages seront accessibles ici :
+https://hitaya-christmas.fadehost.app/terms
+https://hitaya-christmas.fadehost.app/privacy
+
+Important : relire les pages avant publication, en particulier les coordonnées de contact et les pratiques de conservation. La politique décrit les traitements observés dans la version du code fournie. Elle ne constitue pas un avis juridique.
