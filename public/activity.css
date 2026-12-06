@@ -192,11 +192,19 @@ body { min-height: 143vh; }
 /* ==========================================================================
    Hitaya Christmas — cadeaux sans cadre + suppression des 4 cartes de droite
    ========================================================================== */
-.right-rail { display: none !important; }
-.layout { grid-template-columns: 205px minmax(0, 1fr) !important; }
-@media (max-width: 1180px) { .layout { grid-template-columns: 175px minmax(0, 1fr) !important; } }
-@media (max-width: 900px)  { .layout { grid-template-columns: 145px minmax(0, 1fr) !important; } }
-@media (max-width: 620px)  { .layout { grid-template-columns: none !important; } }
+/* Colonne de droite : on garde les 4 cartes, mais sans cadre, ni fond, ni ombre */
+.right-rail,
+.right-rail .profile-card,
+.right-rail .side-card {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.right-rail { padding-left: 4px; padding-right: 4px; }
+.right-rail .profile-card, .right-rail .side-card { text-shadow: 0 1px 6px #000c, 0 0 12px #000a; }
+/* traits de séparation internes aux cartes (profil, compte à rebours, récompenses) */
+.profile-stats, .countdown-foot, .reward-caption { border-top: 0 !important; }
 
 /* Cadeaux : plus de cadre, de fond ni d'ombre autour */
 .doors .door,
