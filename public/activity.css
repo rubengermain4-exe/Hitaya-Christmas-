@@ -314,3 +314,27 @@ body { min-height: 143vh; }
   .reward-item:hover .reward-art img { transform: scale(1.12) translateY(-2px); }
 }
 .reward-item b, .reward-item small { white-space: nowrap; }
+
+/* ==========================================================================
+   Cartes de droite : en-têtes compacts, compte à rebours aéré et aligné
+   ========================================================================== */
+@media (min-width: 621px) {
+  .right-rail .side-card { gap: 14px; }
+
+  /* En-tête : petite icône + sur-titre + titre sur une ligne */
+  .side-card-title { gap: 10px; align-items: center; }
+  .title-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; }
+  .clock-icon { font-size: 20px; }
+  .side-card-title .section-kicker { font-size: 8px; letter-spacing: 1.6px; }
+  .side-card-title h3 { font-size: 15px; line-height: 1.2; margin: 2px 0 0; }
+  .side-arrow { font-size: 16px; opacity: .75; }
+
+  /* Compte à rebours : trois blocs égaux, étiquetés, sur toute la largeur */
+  .countdown { min-height: 0; padding: 0; display: block; width: 100%; }
+  .digits { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; gap: 6px; width: 100%; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  .digits b { width: 100%; min-width: 0; padding: 12px 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 800; border-radius: 10px; }
+  .digits i { font-size: 20px; line-height: 1; padding-top: 14px; opacity: .8; }
+  .cd-unit small { font-size: 8px; letter-spacing: 1.6px; text-transform: uppercase; color: #e6bfd6; font-weight: 700; }
+  .clock-message { display: block; text-align: center; font-size: 12px; }
+}
