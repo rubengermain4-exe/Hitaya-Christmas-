@@ -24,9 +24,6 @@
       <button class="nav-link active" id="nav-calendar"><span class="nav-icon">🎁</span><span>Calendrier</span></button>
       <button class="nav-link" id="nav-board"><span class="nav-icon">🏆</span><span>Classement</span></button>
       <button class="nav-link" id="nav-rewards"><span class="nav-icon">⭐</span><span>Récompenses</span></button>
-      <button class="nav-link" id="nav-quests"><span class="nav-icon">⚑</span><span>Quêtes</span><em>Bientôt</em></button>
-      <button class="nav-link" id="nav-profile"><span class="nav-icon">♙</span><span>Mon profil</span></button>
-      <button class="nav-link" id="nav-help"><span class="nav-icon">?</span><span>Aide</span></button>
     </nav>
     <div class="sidebar-bottom">
       <div class="merry">Joyeux Noël ! <span>♥</span></div>
@@ -89,11 +86,6 @@
       <p class="reward-caption">Chaque ouverture réserve une surprise. La chance décidera !</p>
     </section>
 
-    <section class="side-card about-card">
-      <div class="about-heading"><span>❄</span><h3>À propos de l'événement</h3></div>
-      <p>Ouvre une case chaque jour et tente de gagner des récompenses uniques !</p>
-      <div class="about-bottom"><span>✦</span><span>Que la magie commence !</span><span>♥</span></div>
-    </section>
 
     <div class="right-snow" aria-hidden="true">✧　❄　✦</div>
   </aside>
@@ -103,7 +95,6 @@
 <div class="overlay" id="confirm" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="dialog-emblem">🎁</div><p class="section-kicker">UNE SURPRISE T'ATTEND</p><h2 id="confirm-title">Ouvrir la case du jour ?</h2><p id="confirm-text"></p><div class="actions"><button class="ghost" id="confirm-no" type="button">Plus tard</button><button class="primary" id="confirm-yes" type="button">✨ Ouvrir la case</button></div></div></div>
 <div class="overlay" id="reward" hidden><div class="dialog reveal" role="dialog" aria-modal="true" aria-labelledby="reward-title"><div class="gift">🎁</div><p class="section-kicker">LA MAGIE DE NOËL</p><h2 id="reward-title">Félicitations !</h2><p class="prize" id="reward-prize"></p><p id="reward-note"></p><div class="actions"><button class="primary" id="reward-close" type="button">Génial !</button></div></div></div>
 <div class="overlay" id="board" hidden><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="board-title"><p class="section-kicker">LES PLUS GRANDS LUTINS</p><h2 id="board-title">🏆 Classement</h2><ol class="rank" id="rank"></ol><div class="actions"><button class="primary" id="board-close" type="button">Fermer</button></div></div></div>
-<div class="overlay" id="help" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="dialog-emblem">❄</div><h2 id="help-title">Comment jouer ?</h2><p>Reviens chaque jour pendant l'événement, ouvre la case disponible et découvre ta récompense. Chaque case ne peut être réclamée qu'une seule fois.</p><div class="actions"><button class="primary" id="help-close" type="button">Compris !</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/vendor/discord-sdk.js"></script>
 <script src="/activity.js"></script>

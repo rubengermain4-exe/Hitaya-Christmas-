@@ -230,3 +230,6 @@ body { min-height: 143vh; }
   50%      { filter: drop-shadow(0 0 14px #ffd56f) drop-shadow(0 0 22px #ffb33caa); }
 }
 .doors .door:focus-visible { outline-offset: 0; border-radius: 12px; }
+
+/* La carte « À propos » a été retirée : on garde les flocons en bas du panneau */
+.right-snow { margin-top: auto; }

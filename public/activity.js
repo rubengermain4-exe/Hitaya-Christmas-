@@ -233,18 +233,14 @@
     $('#confirm-yes').addEventListener('click', confirmOpen);
     $('#reward-close').addEventListener('click', () => closeModal($('#reward')));
     $('#board-close').addEventListener('click', () => closeModal($('#board')));
-    $('#help-close').addEventListener('click', () => closeModal($('#help')));
     $('#nav-board').addEventListener('click', () => { setActiveNav('nav-board'); openBoard(); });
     $('#nav-calendar').addEventListener('click', () => { setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); $('#rewards-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    $('#nav-profile').addEventListener('click', () => { setActiveNav('nav-profile'); $('#user').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    $('#nav-quests').addEventListener('click', () => { setActiveNav('nav-quests'); toast('Les quêtes arrivent bientôt dans Hitaya Christmas !'); });
-    $('#nav-help').addEventListener('click', () => { setActiveNav('nav-help'); openModal($('#help')); });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      for (const id of ['#confirm', '#reward', '#board', '#help']) closeModal($(id));
+      for (const id of ['#confirm', '#reward', '#board']) closeModal($(id));
     });
-    for (const id of ['#confirm', '#reward', '#board', '#help']) {
+    for (const id of ['#confirm', '#reward', '#board']) {
       $(id).addEventListener('click', (e) => { if (e.target === $(id)) closeModal($(id)); });
     }
   }
