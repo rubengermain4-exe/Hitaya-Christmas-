@@ -6,7 +6,7 @@ Bot Discord + calendrier Web interactif, avec Discord.js, Components V2, Express
 
 - Calendrier du 10 au 31 décembre (22 cases).
 - Une ouverture par membre et par jour, avec vérification côté serveur et contrainte SQL anti-doublon.
-- Fuseau horaire configurable, par défaut `Africa/Libreville`.
+- Fuseau horaire configurable, par défaut `Europe/Paris`.
 - Tirage pondéré avec les pourcentages fournis : 70 %, 20 %, 9,9125 %, 0,05 %, 0,02 %, 0,01 %, 0,005 %, 0,002 %, 0,0005 %.
 - Stocks premium plafonnés. Si un lot premium est épuisé, le gain est remplacé par 1 000 points casino virtuels.
 - Bot Discord avec panneau d’accueil Components V2 illustré par l’image Hitaya fournie, calendrier, profil, classement et commandes de gestion.
@@ -83,7 +83,7 @@ Ces plafonds sont des valeurs initiales proposées, pas une garantie de budget g
 
 ## Calendrier et année
 
-- `EVENT_TIMEZONE=Africa/Libreville`
+- `EVENT_TIMEZONE=Europe/Paris`
 - `EVENT_YEAR=` vide = année courante du serveur Node.
 - Pour tester hors période, définis par exemple `EVENT_YEAR=2026` et adapte la date système ou la logique de test. En production, ne change pas l'année au milieu d'un événement.
 
