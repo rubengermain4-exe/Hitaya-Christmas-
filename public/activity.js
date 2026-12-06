@@ -98,14 +98,20 @@
       btn.setAttribute('aria-label', 'Case du ' + dateLabel(item.day) + ', ' + label);
       if (st === 'open' && item.reward) btn.title = item.reward;
       if (st !== 'today') btn.setAttribute('aria-disabled', 'true');
-      const cap = document.createElement('span'); cap.className = 'cap';
+      const gift = document.createElement('img');
+      gift.className = 'gift-illustration';
+      gift.src = '/assets/gifts/gift-' + String(item.day - 9).padStart(2, '0') + '.png';
+      gift.alt = '';
+      gift.setAttribute('aria-hidden', 'true');
+      gift.loading = 'lazy';
+      gift.decoding = 'async';
       const num = document.createElement('span'); num.className = 'num'; num.textContent = String(item.day);
       const state = document.createElement('span'); state.className = 'state';
       if (st === 'open') state.innerHTML = CHECK + '<span>Ouverte</span>';
       else if (st === 'missed') state.innerHTML = '<span>Manquée</span>';
       else if (st === 'future') state.innerHTML = LOCK + '<span>Bientôt</span>';
       else state.innerHTML = '<span>À ouvrir</span>';
-      btn.append(cap, num, state);
+      btn.append(gift, num, state);
       if (st === 'today') {
         const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Aujourd’hui';
         btn.append(tag);
