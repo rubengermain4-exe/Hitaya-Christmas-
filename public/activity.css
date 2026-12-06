@@ -81,124 +81,95 @@
   }
 }
 
+/* ==========================================================================
+   Hitaya Christmas — mode compact pour fenêtre 512 × 226
+   (s'applique uniquement quand la fenêtre est étroite ET basse)
+   ========================================================================== */
+@media (max-width: 620px) and (max-height: 300px) {
+  html, body { min-height: 0; scrollbar-width: thin; scrollbar-color: #ff6ca6 transparent; }
 
-/* =========================================================
-   HITAYA CHRISTMAS — PALETTE FLORAL / BERRY / MAHOGANY
-   Floral White #FFF9F2 · Pastel Pink #FFCAD0
-   Racing Red #F10222 · Crushed Berry #892325
-   Rich Mahogany #250202
-   ========================================================= */
-:root{
-  --night:#250202;
-  --panel:rgba(37,2,2,.91);
-  --panel2:rgba(137,35,37,.88);
-  --pink:#FFCAD0;
-  --pink2:#FFF9F2;
-  --red:#F10222;
-  --gold:#FFCAD0;
-  --snow:#FFF9F2;
-  --muted:#F3C6C8;
-  --line:rgba(255,202,208,.28);
-  --hitaya-floral:#FFF9F2;
-  --hitaya-pink:#FFCAD0;
-  --hitaya-red:#F10222;
-  --hitaya-berry:#892325;
-  --hitaya-mahogany:#250202;
-}
-html,body{color:var(--hitaya-floral);background-color:var(--hitaya-mahogany)}
-body{background-color:var(--hitaya-mahogany)}
-body:before{background:linear-gradient(90deg,rgba(37,2,2,.88),rgba(37,2,2,.55) 42%,rgba(37,2,2,.78)),linear-gradient(180deg,rgba(37,2,2,.28),rgba(37,2,2,.68))}
-.scene-glow{background:radial-gradient(ellipse at 50% 42%,rgba(137,35,37,.08) 0%,rgba(37,2,2,.55) 100%)}
-.sidebar,.right-rail{border-color:rgba(255,202,208,.32);background:linear-gradient(180deg,rgba(37,2,2,.96),rgba(75,9,11,.91));box-shadow:0 12px 45px rgba(37,2,2,.58)}
-.brand-avatar{color:var(--hitaya-floral);border-color:var(--hitaya-pink);box-shadow:0 0 0 5px rgba(255,202,208,.12),0 0 28px rgba(241,2,34,.28);background:radial-gradient(circle at 35% 25%,var(--hitaya-berry),var(--hitaya-mahogany) 72%)}
-.brand-script{text-shadow:0 2px 16px rgba(241,2,34,.28)}
-.brand-script span,.merry span,.progress-chip b{color:var(--hitaya-pink)}
-.brand-rule,.eyebrow,.section-kicker,.side-card-title .section-kicker{color:var(--hitaya-pink);text-shadow:none}
-.brand-rule i{background:linear-gradient(90deg,transparent,var(--hitaya-pink))}
-.nav-link{color:var(--hitaya-floral)}
-.nav-link:hover{background:rgba(255,249,242,.08);border-color:rgba(255,202,208,.25)}
-.nav-link.active{background:linear-gradient(105deg,var(--hitaya-red),var(--hitaya-berry));border-color:var(--hitaya-pink);box-shadow:0 5px 18px rgba(241,2,34,.28);color:var(--hitaya-floral)}
-.nav-link em{color:var(--hitaya-pink);background:rgba(255,249,242,.1)}
-.merry,.hero-title-wrap h1{color:var(--hitaya-floral);text-shadow:0 2px 0 var(--hitaya-berry),0 0 24px rgba(241,2,34,.2)}
-.hero-title-wrap h1 span{color:var(--hitaya-pink)}
-.date-ribbon{border-color:var(--hitaya-pink);background:linear-gradient(90deg,var(--hitaya-berry),var(--hitaya-red),var(--hitaya-berry));box-shadow:0 5px 16px rgba(37,2,2,.6),0 0 15px rgba(241,2,34,.18);color:var(--hitaya-floral)}
-.date-ribbon span{color:var(--hitaya-pink)}
-.calendar-panel,.side-card,.profile-card{border-color:rgba(255,202,208,.3);background:linear-gradient(145deg,rgba(37,2,2,.91),rgba(83,13,15,.86));box-shadow:0 18px 55px rgba(37,2,2,.55),inset 0 0 25px rgba(255,202,208,.025)}
-.calendar-heading h2,.side-card-title h3,.about-heading h3,.dialog h2{color:var(--hitaya-floral);text-shadow:0 2px 9px rgba(37,2,2,.65)}
-.progress-chip{border-color:rgba(255,202,208,.3);background:rgba(37,2,2,.82);color:var(--hitaya-floral)}
-.muted,.calendar-note,.side-card p,.reward-caption{color:#F3DCDD}
-.doors .door{color:var(--hitaya-floral);border-color:rgba(255,202,208,.78);background:linear-gradient(145deg,#A83A40 0%,var(--hitaya-berry) 58%,var(--hitaya-mahogany) 100%);box-shadow:inset 0 0 0 2px rgba(255,202,208,.18),inset 0 -12px 18px rgba(37,2,2,.55),0 5px 12px rgba(37,2,2,.55)}
-.doors .door .num{text-shadow:0 2px 0 var(--hitaya-mahogany),0 3px 12px rgba(37,2,2,.65);color:var(--hitaya-floral)}
-.doors .door .state{color:var(--hitaya-pink)}
-.doors .door.is-future{filter:saturate(.78) brightness(.84)}
-.doors .door.is-missed{filter:grayscale(.55) brightness(.68)}
-.doors .door.is-open{background:linear-gradient(145deg,#6F2528,var(--hitaya-mahogany) 78%);border-color:var(--hitaya-pink)}
-.doors .door.is-open .state{color:#FFF9F2}
-.doors .door.is-today{border-color:var(--hitaya-pink);background:linear-gradient(145deg,#F10222,var(--hitaya-berry) 68%,var(--hitaya-mahogany));box-shadow:0 0 0 3px rgba(255,202,208,.22),0 0 22px 6px rgba(241,2,34,.26),inset 0 0 20px rgba(255,249,242,.08)}
-.doors .door.is-today .state{background:var(--hitaya-floral);color:var(--hitaya-mahogany)}
-.doors .door .gift-illustration{filter:drop-shadow(0 3px 5px rgba(37,2,2,.62))}
-.profile-progress{background:rgba(255,249,242,.13)}
-.profile-progress span{background:linear-gradient(90deg,var(--hitaya-red),var(--hitaya-pink))}
-.title-icon,.reward-art{background:linear-gradient(145deg,rgba(137,35,37,.5),rgba(37,2,2,.9));border-color:rgba(255,202,208,.32)}
-.clock-icon,.crown-art{color:var(--hitaya-pink)}
-.digits b{background:linear-gradient(180deg,var(--hitaya-berry),var(--hitaya-mahogany));border-color:rgba(255,202,208,.32);color:var(--hitaya-pink);text-shadow:0 0 16px rgba(241,2,34,.25)}
-.digits i,.clock-message,.countdown-foot span,.about-bottom,.side-arrow{color:var(--hitaya-pink)}
-.about-card{background:linear-gradient(145deg,rgba(37,2,2,.96),rgba(137,35,37,.76))}
-.dialog{border-color:rgba(255,202,208,.55);background:linear-gradient(145deg,var(--hitaya-berry),var(--hitaya-mahogany));box-shadow:0 25px 90px rgba(37,2,2,.8),0 0 30px rgba(241,2,34,.16)}
-.dialog p,.rank li{color:#F3DCDD}
-.dialog .section-kicker,.prize,.rank .n{color:var(--hitaya-pink)!important}
-.primary{background:linear-gradient(105deg,var(--hitaya-red),var(--hitaya-berry));border-color:var(--hitaya-pink)!important;box-shadow:0 5px 17px rgba(241,2,34,.22)}
-.ghost{background:rgba(255,249,242,.07);border-color:rgba(255,202,208,.34)!important;color:var(--hitaya-floral)}
-.ghost:hover{background:rgba(255,202,208,.13)}
-.rank li{background:rgba(255,249,242,.055);border-color:rgba(255,202,208,.16)}
-.rank .pts{color:var(--hitaya-pink)}
-.spinner{border-color:rgba(255,249,242,.22);border-top-color:var(--hitaya-pink)}
-.toast{border-color:rgba(255,202,208,.42);background:rgba(37,2,2,.96);color:var(--hitaya-floral)}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  .layout { min-height: 100vh; padding: 5px; gap: 4px; }
 
-/* HITAYA CHRISTMAS — équilibrage violet / prune */
-:root{
-  --night:#160D25;
-  --panel:rgba(25,14,42,.93);
-  --panel2:rgba(55,31,77,.90);
-  --pink:#FFCAD0;
-  --pink2:#E8D8F5;
-  --red:#F10222;
-  --gold:#FFCAD0;
-  --snow:#FFF9F2;
-  --muted:#D9CBE8;
-  --line:rgba(220,190,242,.27);
-  --hitaya-violet:#321B4A;
-  --hitaya-violet2:#4B2868;
-  --hitaya-lavender:#C9A7E8;
+  /* --- Barre du haut : logo + icônes de navigation sur une seule ligne --- */
+  .sidebar { padding: 3px 6px; border-radius: 10px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; height: 30px; }
+  .brand-block { padding: 0; flex: none; }
+  .brand-avatar { display: none; }
+  .brand-script { font-size: 14px; line-height: 1; white-space: nowrap; text-shadow: 0 1px 8px #ff5ca9; }
+  .brand-script span { display: inline; }
+  .main-nav { padding: 0; gap: 2px; overflow: visible; flex: none; }
+  .nav-link { min-height: 24px; width: 26px; min-width: 26px; padding: 0; justify-content: center; border-radius: 8px; }
+  .nav-link > span:not(.nav-icon), .nav-link em { display: none; }
+  .nav-icon { font-size: 14px; width: auto; }
+  .nav-link:hover { transform: none; }
+
+  /* --- Zone centrale --- */
+  .main-content { padding: 0; justify-content: flex-start; }
+  .hero-head, .mobile-user, .main-foot, .calendar-note { display: none !important; }
+
+  .calendar-panel { padding: 5px 6px 6px; border-radius: 10px; }
+  .calendar-heading { margin-bottom: 4px; gap: 6px; }
+  .calendar-heading .section-kicker { display: none; }
+  .calendar-heading h2 { font-size: 12px; margin: 0; }
+  .progress-chip { padding: 2px 8px; font-size: 9px; gap: 4px; }
+  .progress-chip > span:first-child { font-size: 11px; }
+  .progress-chip b { font-size: 11px; }
+
+  /* 22 cases = 11 colonnes x 2 lignes, tout visible sans défiler */
+  .doors { grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+  .doors .door { width: 100%; aspect-ratio: auto; height: 50px; padding: 3px 1px 2px; gap: 0; border-radius: 7px; justify-content: center; }
+  .doors .door .gift-illustration { width: auto; max-width: 78%; height: 27px; margin: 0; }
+  .doors .door .num { font-size: 11px; line-height: 1.1; }
+  .doors .door .state { position: absolute; top: 2px; right: 2px; font-size: 0; gap: 0; background: none; padding: 0; }
+  .doors .door .state > span { display: none; }
+  .doors .door .state svg { width: 9px; height: 9px; }
+  .doors .door.is-today .state { background: none; padding: 0; }
+  .doors .door .tag { display: none; }
+  .doors .door.is-today:hover { transform: translateY(-2px) scale(1.04); }
+
+  /* --- Bandeau du bas : profil + compte à rebours côte à côte --- */
+  .right-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; border-radius: 0; overflow: visible; }
+  .profile-card, .countdown-card { padding: 4px 8px; border-radius: 10px; height: 38px; display: flex; align-items: center; }
+  .profile-card { grid-column: auto; }
+  .profile-top { gap: 7px; flex: 1; min-width: 0; }
+  .avatar-wrap, .avatar-wrap img, .avatar-wrap .initial { width: 26px; height: 26px; }
+  .avatar-wrap .initial { font-size: 12px; }
+  .online-dot { width: 8px; height: 8px; }
+  .profile-label, .profile-sub, .crown, .profile-progress { display: none; }
+  .profile-copy strong { font-size: 11px; }
+  .profile-stats { margin: 0; padding: 0; border: 0; gap: 8px; }
+  .profile-stats div { flex-direction: row; align-items: baseline; gap: 3px; }
+  .profile-stats div:nth-child(2) { display: none; }
+  .profile-stats b { font-size: 12px; }
+  .profile-stats span { font-size: 7px; }
+
+  .countdown-card { justify-content: space-between; gap: 6px; }
+  .countdown-card .side-card-title { gap: 0; min-width: 0; flex: 1; }
+  .countdown-card .title-icon, .countdown-card .section-kicker, .countdown-foot { display: none; }
+  .countdown-card .side-card-title h3 { font-size: 8px; line-height: 1.15; margin: 0; letter-spacing: .3px; text-transform: uppercase; color: #ffd0e5; font-family: var(--sans); font-weight: 800; }
+  .countdown { min-height: 0; padding: 0; flex: none; }
+  .digits { gap: 2px; }
+  .digits b { font-size: 15px; padding: 3px 4px; border-radius: 6px; min-width: 2ch; }
+  .digits i { font-size: 12px; }
+  .clock-message { font-size: 9px; max-width: 140px; text-align: right; }
+
+  /* --- Cartes secondaires : sous la ligne de flottaison (on fait défiler) --- */
+  .rewards-card, .about-card { grid-column: 1 / -1; padding: 8px 10px; }
+  .rewards-card .reward-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+  .rewards-card .reward-art { max-width: 48px; margin: 0 auto; font-size: 20px; }
+  .about-card { min-height: 0; }
+  .right-snow { display: none; }
+
+  /* --- Fenêtres (dialogues) adaptées à 226 px de haut --- */
+  .overlay { padding: 6px; }
+  .dialog, .dialog.wide, .dialog.small { padding: 10px 16px; max-height: calc(100vh - 12px); overflow: auto; border-radius: 14px; }
+  .dialog h2 { font-size: 17px; margin: 2px 0 4px; }
+  .dialog p { font-size: 11px; line-height: 1.4; margin: 4px 0; }
+  .dialog-emblem, .gift { font-size: 26px; margin-bottom: 2px; }
+  .prize { font-size: 16px !important; }
+  .actions { margin-top: 8px; gap: 8px; }
+  .actions button { padding: 7px 14px; font-size: 11px; }
+  .rank { margin: 8px 0; max-height: 82px; gap: 5px; }
+  .rank li { padding: 6px 9px; gap: 8px; font-size: 11px; }
+  .spinner { width: 24px; height: 24px; margin-bottom: 6px; }
+  .toast { bottom: 6px; padding: 7px 12px; font-size: 11px; }
 }
-body{background-color:#160D25}
-body:before{background:linear-gradient(90deg,rgba(13,7,24,.88),rgba(25,12,42,.56) 42%,rgba(15,7,27,.76)),linear-gradient(180deg,rgba(15,8,27,.24),rgba(13,6,23,.64))}
-.scene-glow{background:radial-gradient(ellipse at 50% 42%,rgba(124,76,160,.18) 0%,rgba(17,8,30,.58) 100%)}
-.sidebar,.right-rail{border-color:rgba(201,167,232,.28);background:linear-gradient(180deg,rgba(25,14,42,.96),rgba(35,18,53,.92));box-shadow:0 12px 45px rgba(8,3,17,.62)}
-.brand-avatar{border-color:var(--hitaya-lavender);box-shadow:0 0 0 5px rgba(201,167,232,.13),0 0 28px rgba(124,76,160,.30);background:radial-gradient(circle at 35% 25%,#754D91,#1A102B 72%)}
-.brand-script{text-shadow:0 2px 16px rgba(124,76,160,.42)}
-.brand-rule i{background:linear-gradient(90deg,transparent,var(--hitaya-lavender))}
-.nav-link:hover{background:rgba(201,167,232,.10);border-color:rgba(201,167,232,.25)}
-.nav-link.active{background:linear-gradient(105deg,#56336F,#39214F);border-color:var(--hitaya-lavender);box-shadow:0 5px 18px rgba(85,51,111,.38)}
-.hero-title-wrap h1{text-shadow:0 4px 0 #321B4A,0 0 25px rgba(124,76,160,.38),0 0 55px rgba(124,76,160,.22)}
-.date-ribbon{border-color:rgba(255,202,208,.72);background:linear-gradient(90deg,#321B4A,#68427F,#321B4A);box-shadow:0 5px 16px rgba(8,3,17,.55),0 0 15px rgba(124,76,160,.24)}
-.calendar-panel,.side-card,.profile-card{border-color:rgba(201,167,232,.30);background:linear-gradient(145deg,rgba(25,14,42,.95),rgba(55,31,77,.86));box-shadow:0 18px 55px rgba(8,3,17,.58),inset 0 0 25px rgba(201,167,232,.035)}
-.progress-chip{border-color:rgba(201,167,232,.30);background:rgba(31,18,48,.88)}
-.doors .door{border-color:rgba(201,167,232,.68);background:linear-gradient(145deg,#68427F 0%,#45275F 52%,#21132F 100%);box-shadow:inset 0 0 0 2px rgba(255,202,208,.15),inset 0 -12px 18px rgba(13,6,23,.48),0 5px 12px rgba(8,3,17,.55)}
-.doors .door .num{text-shadow:0 2px 0 #21132F,0 3px 12px rgba(8,3,17,.65)}
-.doors .door .state{color:#F2E6FA}
-.doors .door.is-open{background:linear-gradient(145deg,#65477A,#39234F 78%);border-color:#C9A7E8}
-.doors .door.is-today{border-color:#FFCAD0;background:linear-gradient(145deg,#7A3150,#56336F 58%,#21132F);box-shadow:0 0 0 3px rgba(255,202,208,.16),0 0 22px 6px rgba(124,76,160,.34),inset 0 0 20px rgba(255,249,242,.07)}
-.doors .door.is-today .state{background:#FFF9F2;color:#321B4A}
-.calendar-note{border-color:rgba(201,167,232,.28);background:rgba(25,14,42,.84)}
-.profile-progress span{background:linear-gradient(90deg,#7C4C9F,#FFCAD0)}
-.title-icon,.reward-art{background:linear-gradient(145deg,rgba(104,66,127,.58),rgba(25,14,42,.94));border-color:rgba(201,167,232,.32)}
-.clock-icon,.crown-art,.digits i,.clock-message,.countdown-foot span,.about-bottom,.side-arrow{color:var(--hitaya-lavender)}
-.digits b{background:linear-gradient(180deg,#56336F,#21132F);border-color:rgba(201,167,232,.32);color:#FFCAD0;text-shadow:0 0 16px rgba(124,76,160,.30)}
-.about-card{background:linear-gradient(145deg,rgba(25,14,42,.97),rgba(75,45,99,.82))}
-.dialog{border-color:rgba(201,167,232,.55);background:linear-gradient(145deg,#4B2868,#1A102B);box-shadow:0 25px 90px rgba(8,3,17,.8),0 0 30px rgba(124,76,160,.22)}
-.primary{background:linear-gradient(105deg,#68427F,#45275F);border-color:#FFCAD0!important;box-shadow:0 5px 17px rgba(85,51,111,.32)}
-.ghost{background:rgba(201,167,232,.08);border-color:rgba(201,167,232,.34)!important;color:#FFF9F2}
-.ghost:hover{background:rgba(201,167,232,.15)}
-.toast{border-color:rgba(201,167,232,.42);background:rgba(25,14,42,.97);color:#FFF9F2}
