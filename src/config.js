@@ -26,7 +26,7 @@ module.exports = {
   startMonth: numberFromEnv('EVENT_START_MONTH', 12),
   startDay: numberFromEnv('EVENT_START_DAY', 10),
   endDay: numberFromEnv('EVENT_END_DAY', 31),
-  activityEnabled: String(process.env.ACTIVITY_ENABLED||'').toLowerCase()==='true',
+  activityEnabled: String(process.env.ACTIVITY_ENABLED || 'true').toLowerCase() === 'true',
   port: numberFromEnv('PORT', 3000),
   nodeEnv: process.env.NODE_ENV || 'development',
   databasePath: process.env.DATABASE_PATH || './data/hitaya.sqlite',
