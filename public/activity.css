@@ -410,3 +410,6 @@ body.demo-mode .toast { bottom: 84px; }
 /* Bouton Son : atténué quand le son est coupé */
 .sound-toggle[aria-pressed="false"]{opacity:.6}
 .sound-toggle[aria-pressed="false"] .nav-icon{filter:grayscale(1)}
+
+/* Neige */
+#snow-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none}
