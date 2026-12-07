@@ -406,3 +406,7 @@ body.demo-mode .toast { bottom: 84px; }
 .rank-scale-box ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
 .rank-scale-box li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 9px; border-radius: 8px; background: #ffffff08; }
 .rank-scale-box li b { color: #ffd36b; }
+
+/* Bouton Son : atténué quand le son est coupé */
+.sound-toggle[aria-pressed="false"]{opacity:.6}
+.sound-toggle[aria-pressed="false"] .nav-icon{filter:grayscale(1)}

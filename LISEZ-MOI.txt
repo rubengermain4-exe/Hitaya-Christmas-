@@ -1,0 +1,36 @@
+SONS POUR HITAYA CHRISTMAS (Activity)
+=====================================
+
+POUR ÉCOUTER LES SONS (sans rien installer)
+- Ouvre le dossier "apercu-sons" et double-clique sur un fichier .wav.
+- Écoute surtout : rewardCommon, rewardRare, rewardEpic (les 3 révélations de cadeau).
+
+POUR LES METTRE DANS TON BOT
+1. Ferme le bot (Ctrl + C dans le terminal).
+2. Copie le dossier "public" de ce zip dans ton dossier hitaya-christmas.
+3. Windows demande de remplacer des fichiers : clique "Remplacer".
+   (Ton dossier "data" n'est pas touché : tes ouvertures de cases sont gardées.)
+4. Relance : npm start
+5. Ouvre l'Activity dans Discord. Si rien ne change, fais Ctrl + R.
+
+CE QUI A ÉTÉ AJOUTÉ
+- Nouveau fichier : public/sound.js (le moteur de sons, aucun fichier audio)
+- Modifiés : activity.html (bouton "Son"), activity.js (les sons), activity.css (style du bouton)
+
+LES SONS
+- Case du jour : brillance au survol, ouverture de fenêtre en cloches
+- Ouverture : bruit de papier + ruban, puis le lot est révélé
+- Lot petit (points casino) : pièce + cloches
+- Lot moyen (décoration, Nitro 9,99 €, Robux 200) : grelots + cloches
+- Gros lot (Robux 500/800, Nitro 99,99 €) : fanfare de Noël complète
+- Case verrouillée ou manquée : petit son sourd, jamais agressif
+- Nouvelle case disponible (compte à rebours à zéro) : carillon
+- Mode démo : petite montée en entrant, descente en sortant
+
+BOUTON SON
+- Dans le menu de gauche : "Son" (cloche). Un clic coupe ou remet le son.
+- Le choix est mémorisé.
+
+POUR TESTER SANS ATTENDRE
+- Clique sur ta photo de profil pour entrer en mode démo,
+  puis ouvre les cases avec "Jour suivant". Tout est simulé.

@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
+  const Sound = window.HitayaSound || { play() {}, reward() {}, unlock() {}, isEnabled: () => false, toggle() {} };
+  let chimedFor = null;     // évite de rejouer le carillon « nouvelle case » en boucle
   const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   const fmtInt = (n) => new Intl.NumberFormat('fr-FR').format(n || 0);
 
@@ -78,6 +80,7 @@
     demo.day += 1;
     demo.clockEnd = Date.now() + 86400000;
     demoRender();
+    Sound.play('newGift');
   }
   function demoScore() {
     return demo.history.reduce((sum, h) => sum + metaOf(h).rank, 0);
@@ -95,6 +98,7 @@
     document.body.classList.add('demo-mode');
     $('#demo-bar').hidden = false;
     demoRender();
+    Sound.play('demoOn');
     toast('Mode démo activé : tout est simulé, rien n’est enregistré.');
   }
   function exitDemo() {
@@ -106,6 +110,7 @@
     me = real.me; calendar = real.calendar;
     renderUser(); renderDoors(); tick();
     load().catch(() => {});
+    Sound.play('demoOff');
     toast('Mode démo quitté. Tu retrouves ton vrai calendrier.');
   }
   function askDemo() {
@@ -120,7 +125,8 @@
     openModal($('#demo-dialog'));
   }
 
-  function toast(msg) {
+  function toast(msg, quiet) {
+    if (!quiet) Sound.play('toast');
     const t = $('#toast');
     t.textContent = msg;
     t.classList.add('show');
@@ -225,12 +231,13 @@
         const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Aujourd’hui';
         btn.append(tag);
         btn.addEventListener('click', () => askOpen(item.day));
+        btn.addEventListener('mouseenter', () => Sound.play('hover'));
       } else if (st === 'future') {
-        btn.addEventListener('click', () => toast('Cette case s’ouvrira le ' + dateLabel(item.day) + ' à minuit.'));
+        btn.addEventListener('click', () => { Sound.play('denied'); toast('Cette case s’ouvrira le ' + dateLabel(item.day) + ' à minuit.', true); });
       } else if (st === 'missed') {
-        btn.addEventListener('click', () => toast('Cette case n’a pas été ouverte à temps et ne peut plus l’être.'));
+        btn.addEventListener('click', () => { Sound.play('denied'); toast('Cette case n’a pas été ouverte à temps et ne peut plus l’être.', true); });
       } else if (item.reward) {
-        btn.addEventListener('click', () => toast('Case du ' + dateLabel(item.day) + ' : ' + item.reward));
+        btn.addEventListener('click', () => { Sound.play('tap'); toast('Case du ' + dateLabel(item.day) + ' : ' + item.reward, true); });
       }
       box.append(btn);
     }
@@ -273,7 +280,10 @@
       $('#cd-h').textContent = String(h).padStart(2, '0');
       $('#cd-m').textContent = String(m).padStart(2, '0');
       $('#cd-s').textContent = String(sec).padStart(2, '0');
-      if (diff === 0) { clearTimeout(refreshTimer); refreshTimer = setTimeout(load, 1500); }
+      if (diff === 0) {
+        if (chimedFor !== calendar.nextOpenAt) { chimedFor = calendar.nextOpenAt; Sound.play('newGift'); }
+        clearTimeout(refreshTimer); refreshTimer = setTimeout(load, 1500);
+      }
     } else {
       digits.hidden = true;
       message.hidden = false;
@@ -289,8 +299,19 @@
   }
 
   /* ---------- Fenêtres ---------- */
-  function openModal(el) { el.hidden = false; const b = el.querySelector('button.primary'); if (b) b.focus(); }
-  function closeModal(el) { el.hidden = true; if (el.id === 'board' || el.id === 'rewards-dialog') setActiveNav('nav-calendar'); }
+  function openModal(el) {
+    el.hidden = false;
+    const b = el.querySelector('button.primary'); if (b) b.focus();
+    if (el.id === 'confirm' || el.id === 'demo-dialog') Sound.play('modalOpen');
+    else if (el.id === 'board' || el.id === 'rewards-dialog') Sound.play('sparkleOpen');
+    // la fenêtre « reward » a son propre son (Sound.reward), joué au moment de la révélation
+  }
+  function closeModal(el, silent) {
+    const wasOpen = !el.hidden;
+    el.hidden = true;
+    if (wasOpen && !silent) Sound.play('modalClose');
+    if (el.id === 'board' || el.id === 'rewards-dialog') setActiveNav('nav-calendar');
+  }
   function askOpen(day) {
     pendingDay = day;
     $('#confirm-text').textContent = 'La case du ' + dateLabel(day) + ' contient une surprise. Tu ne pourras l’ouvrir qu’une seule fois.';
@@ -299,31 +320,35 @@
   async function confirmOpen() {
     const day = pendingDay;
     const yes = $('#confirm-yes'); yes.disabled = true;
+    Sound.play('unwrap');
     try {
       if (demo) {
         const roll = demoClaim(day);
-        closeModal($('#confirm'));
+        closeModal($('#confirm'), true);
         $('#reward-prize').textContent = roll.label;
         $('#reward-note').textContent = roll.type === 'physical'
           ? 'Simulation : dans le vrai calendrier, un membre de l’équipe te contacterait pour te remettre ce lot. Rien n’est enregistré.'
           : 'Mode démo : tu as ' + fmtInt(demo.points) + ' points casino fictifs. Rien n’est enregistré.';
         $('#reward-note').textContent += ' +' + ptsText(metaOf({ reward_id: roll.id }).rank) + ' au classement.';
         openModal($('#reward'));
+        Sound.reward(metaOf({ reward_id: roll.id }).rank);
         demoRender();
         return;
       }
       const r = await api('/api/claim', { method: 'POST', body: JSON.stringify({ day }) });
-      closeModal($('#confirm'));
+      closeModal($('#confirm'), true);
       $('#reward-prize').textContent = r.reward;
       $('#reward-note').textContent = r.type === 'physical'
         ? 'Un membre de l’équipe te contactera pour te remettre ton lot. Pense à garder tes messages privés ouverts.'
         : 'Tu as maintenant ' + fmtInt(r.balance) + ' points casino.';
       if (r.rank) $('#reward-note').textContent += ' +' + ptsText(r.rank) + ' au classement.';
       openModal($('#reward'));
+      Sound.reward(r.rank);
       await load();
     } catch (e) {
-      closeModal($('#confirm'));
-      toast(e.message);
+      closeModal($('#confirm'), true);
+      Sound.play('error');
+      toast(e.message, true);
       if (e.status === 409) load().catch(() => {});
     } finally { yes.disabled = false; }
   }
@@ -406,7 +431,7 @@
 
   /* ---------- Navigation visuelle ---------- */
   function setActiveNav(id) {
-    document.querySelectorAll('.nav-link').forEach((el) => el.classList.toggle('active', el.id === id));
+    document.querySelectorAll('.nav-link:not(.sound-toggle)').forEach((el) => el.classList.toggle('active', el.id === id));
   }
 
   /* ---------- Démarrage ---------- */
@@ -426,10 +451,19 @@
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); askDemo(); } });
     }
     $('#demo-no').addEventListener('click', () => closeModal($('#demo-dialog')));
-    $('#demo-yes').addEventListener('click', () => { closeModal($('#demo-dialog')); if (demo) exitDemo(); else enterDemo(); });
+    $('#demo-yes').addEventListener('click', () => { closeModal($('#demo-dialog'), true); if (demo) exitDemo(); else enterDemo(); });
     $('#demo-next').addEventListener('click', demoNext);
     $('#demo-reset').addEventListener('click', () => { if (demo) { demoReset(); toast('Démo réinitialisée.'); } });
-    $('#nav-calendar').addEventListener('click', () => { setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    const soundBtn = $('#nav-sound');
+    const paintSound = () => {
+      const on = Sound.isEnabled();
+      soundBtn.setAttribute('aria-pressed', String(on));
+      soundBtn.title = on ? 'Couper le son' : 'Activer le son';
+      soundBtn.querySelector('.nav-icon').textContent = on ? '🔔' : '🔕';
+    };
+    soundBtn.addEventListener('click', () => { Sound.toggle(); paintSound(); });
+    paintSound();
+    $('#nav-calendar').addEventListener('click', () => { Sound.play('nav'); setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); openRewards(); });
     $('#rewards-close').addEventListener('click', () => closeModal($('#rewards-dialog')));
     renderScale();
