@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const Sound = window.HitayaSound || { play() {}, reward() {}, unlock() {}, isEnabled: () => false, toggle() {} };
+  const Sound = window.HitayaSound || { play() {}, reward() {}, unlock() {}, isEnabled: () => false, toggle() {}, isMusicEnabled: () => false, toggleMusic() {} };
   let chimedFor = null;     // évite de rejouer le carillon « nouvelle case » en boucle
   const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   const fmtInt = (n) => new Intl.NumberFormat('fr-FR').format(n || 0);
@@ -463,6 +463,15 @@
     };
     soundBtn.addEventListener('click', () => { Sound.toggle(); paintSound(); });
     paintSound();
+    const musicBtn = $('#nav-music');
+    const paintMusic = () => {
+      const on = Sound.isMusicEnabled();
+      musicBtn.setAttribute('aria-pressed', String(on));
+      musicBtn.title = on ? 'Couper la musique' : 'Activer la musique';
+      musicBtn.querySelector('.nav-icon').textContent = on ? '🎵' : '🔇';
+    };
+    musicBtn.addEventListener('click', () => { Sound.toggleMusic(); paintMusic(); });
+    paintMusic();
     $('#nav-calendar').addEventListener('click', () => { Sound.play('nav'); setActiveNav('nav-calendar'); $('.calendar-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#nav-rewards').addEventListener('click', () => { setActiveNav('nav-rewards'); openRewards(); });
     $('#rewards-close').addEventListener('click', () => closeModal($('#rewards-dialog')));

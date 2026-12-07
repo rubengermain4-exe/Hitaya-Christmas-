@@ -12,6 +12,12 @@
   };
   const HI = [N.C6, N.D6, N.E6, N.G6, N.A6, N.C7];
   const EPS = 0.0001;
+  const MUSIC_URL = '/assets/music/bgm.mp3';
+  // Volume de la musique de fond (0 à 1). Le fichier est déjà calé à -20 LUFS ; 0.25 le place environ 12 dB plus bas,
+  // sous les sons d'interaction. Monte à 0.35 pour plus de présence, descends à 0.18 pour plus de discrétion.
+  const MUSIC_LEVEL = 0.25;
+  // Quand un son important joue, la musique s'efface un instant : [facteur de volume, durée en secondes]
+  const DUCK = { unwrap: [0.7, 0.9], newGift: [0.65, 1.4], rewardCommon: [0.6, 2.0], rewardRare: [0.5, 2.4], rewardEpic: [0.4, 3.2] };
 
   function createEngine(ctx) {
     /* ---------- Chaîne audio : sons -> (sec + réverbération) -> compresseur -> sortie ---------- */
@@ -37,6 +43,34 @@
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
 
     let lastUnwrap = -10;
+
+    /* ---------- Musique de fond : boucle sans coupure + effacement automatique sous les sons ---------- */
+    const musicLevel = ctx.createGain(); musicLevel.gain.value = EPS;
+    const musicDuck = ctx.createGain();
+    musicLevel.connect(musicDuck); musicDuck.connect(ctx.destination);
+    let musicSrc = null;
+    function startMusic(buffer, t, fadeIn) {
+      if (musicSrc || !buffer) return;
+      const src = ctx.createBufferSource(); src.buffer = buffer; src.loop = true;
+      src.connect(musicLevel); src.start(t); musicSrc = src;
+      const g = musicLevel.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(EPS, t);
+      g.linearRampToValueAtTime(MUSIC_LEVEL, t + (fadeIn == null ? 3 : fadeIn));
+    }
+    function stopMusic(t, fade) {
+      if (!musicSrc) return;
+      const src = musicSrc; musicSrc = null;
+      const f = fade == null ? 0.6 : fade, g = musicLevel.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(Math.max(g.value, EPS), t);
+      g.linearRampToValueAtTime(EPS, t + f);
+      src.stop(t + f + 0.05);
+    }
+    function duck(amount, secs, t) {
+      const g = musicDuck.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
+      g.setTargetAtTime(amount, t, 0.04);
+      g.setTargetAtTime(1, t + secs, 0.5);
+    }
 
     /* ---------- Briques de base ---------- */
     function route(node, send) {
@@ -186,6 +220,7 @@
     function play(name, t) {
       if (!S[name]) return false;
       S[name](t);
+      if (DUCK[name]) duck(DUCK[name][0], DUCK[name][1], t);
       return true;
     }
     // Le lot est révélé juste après le bruit de papier, même si le serveur répond très vite.
@@ -193,7 +228,7 @@
       const name = rank >= 7 ? 'rewardEpic' : rank >= 4 ? 'rewardRare' : 'rewardCommon';
       play(name, Math.max(now + 0.02, lastUnwrap + 0.42));
     }
-    return { play, reward, names: Object.keys(S) };
+    return { play, reward, startMusic, stopMusic, duck, names: Object.keys(S) };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { createEngine };
@@ -201,12 +236,32 @@
   /* ---------- Partie navigateur : déverrouillage, préférence, anti-spam ---------- */
   if (typeof window === 'undefined') return;
   const KEY = 'hitaya-sound';
+  const MKEY = 'hitaya-music';
   const MIN_GAP = { hover: 140, toast: 120 };
   const last = {};
   let ctx = null, engine = null;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let enabled = !reduced;
   try { const s = localStorage.getItem(KEY); if (s !== null) enabled = s === 'on'; } catch (e) { /* stockage indisponible */ }
+  let musicOn = true;       // la musique a son propre réglage, indépendant des sons d'interaction
+  try { const m = localStorage.getItem(MKEY); if (m !== null) musicOn = m === 'on'; } catch (e) { /* idem */ }
+  let musicBuf = null, musicLoading = false;
+
+  function startMusic() {
+    if (!musicOn || !ctx || !engine || !musicBuf || ctx.state !== 'running') return;
+    engine.startMusic(musicBuf, ctx.currentTime + 0.05, 3);
+  }
+  async function loadMusic() {
+    if (musicBuf || musicLoading || !ctx) return;
+    musicLoading = true;
+    try {
+      const res = await fetch(MUSIC_URL);
+      if (!res.ok) throw new Error('musique introuvable');
+      musicBuf = await ctx.decodeAudioData(await res.arrayBuffer());
+    } catch (e) { /* sans musique, le reste fonctionne normalement */ }
+    musicLoading = false;
+    startMusic();
+  }
 
   function unlock() {
     if (!ctx) {
@@ -215,7 +270,15 @@
       try { ctx = new AC(); engine = createEngine(ctx); } catch (e) { ctx = null; engine = null; return; }
     }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (!ctx.onstatechange) ctx.onstatechange = () => { if (ctx.state === 'running') startMusic(); };
+    if (musicOn) { if (musicBuf) startMusic(); else loadMusic(); }
   }
+  // Onglet caché : la musique se met en pause (économie de batterie), elle reprend au retour.
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend().catch(() => {});
+    else if (musicOn || enabled) ctx.resume().catch(() => {});
+  });
   // Les navigateurs exigent un geste de l'utilisateur : on déverrouille au premier appui, avant le clic.
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
 
@@ -242,5 +305,17 @@
     return enabled;
   }
 
-  window.HitayaSound = { play, reward, unlock, isEnabled: () => enabled, setEnabled, toggle: () => setEnabled(!enabled) };
+  function setMusic(v) {
+    musicOn = !!v;
+    try { localStorage.setItem(MKEY, musicOn ? 'on' : 'off'); } catch (e) { /* idem */ }
+    if (musicOn) { unlock(); startMusic(); }
+    else if (engine && ctx) engine.stopMusic(ctx.currentTime, 0.6);
+    return musicOn;
+  }
+
+  window.HitayaSound = {
+    play, reward, unlock,
+    isEnabled: () => enabled, setEnabled, toggle: () => setEnabled(!enabled),
+    isMusicEnabled: () => musicOn, setMusic, toggleMusic: () => setMusic(!musicOn)
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
