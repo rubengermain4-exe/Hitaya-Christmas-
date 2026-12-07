@@ -32,37 +32,58 @@ function calendarRows(guildId,userId) {
   return rows;
 }
 function mainPanel() {
-  // Le visuel principal est une image PNG : c’est la seule façon fiable
-  // d’obtenir une mise en page graphique riche dans un message Discord.
-  // Les actions restent de vrais boutons Discord interactifs.
-  const c = new ContainerBuilder().setAccentColor(0xD63384);
-  const imagePath = require('node:path').join(__dirname, '../../public/assets/hitaya-discord-panel.png');
-  const imageName = 'hitaya-discord-panel.png';
+  const c = container();
+  const imagePath = require('node:path').join(__dirname, '../../public/assets/hitaya-background.webp');
+  const imageName = 'hitaya-background.webp';
+  const days = config.endDay - config.startDay + 1;
+  const openUnix = localMidnightUnix(config.eventYear, config.startMonth, config.startDay);
 
+  // Titre + sous-titre en citation
+  c.addTextDisplayComponents(text(
+    '# 🎄 Hitaya Christmas\n' +
+    `> ${days} jours. ${days} surprises. Une magie à débloquer.`
+  ));
+
+  // Image
   c.addMediaGalleryComponents(
     new MediaGalleryBuilder().addItems(
       new MediaGalleryItemBuilder()
         .setURL(`attachment://${imageName}`)
-        .setDescription('Présentation Hitaya Christmas : calendrier, période, récompenses et participation')
+        .setDescription('L’univers enneigé de Hitaya Christmas')
     )
   );
 
+  // Présentation
+  c.addTextDisplayComponents(text(
+    `Le jardin d’Hitaya s’est paré de neige. Du **${config.startDay} au ${config.endDay} décembre**, ` +
+    'chaque membre reçoit son propre **calendrier de l’Avent** : une case à ouvrir chaque jour, ' +
+    'pour tenter de gagner des **points casino** ou des **lots exclusifs**.'
+  ));
+
+  c.addSeparatorComponents(new SeparatorBuilder());
+
+  // Bloc d'infos en citation, avec dates dynamiques Discord
+  c.addTextDisplayComponents(text(
+    `> **Ouverture** : <t:${openUnix}:D> • <t:${openUnix}:R>\n` +
+    '> **Rythme** : une nouvelle case chaque jour à minuit\n' +
+    '> **Récompenses** : points casino et lots premium'
+  ));
+
+  c.addSeparatorComponents(new SeparatorBuilder());
+
+  c.addTextDisplayComponents(text(
+    '📅 Chaque jour à minuit, une nouvelle case du calendrier se débloque.\n' +
+    '🎁 Ouvre ta case et découvre ta récompense.\n' +
+    '🏆 Grimpe au classement et complète la collection des ' + days + ' jours.'
+  ));
+
+  c.addSeparatorComponents(new SeparatorBuilder());
+
+  // Bouton rouge principal (+ profil et classement à côté)
   c.addActionRowComponents(new ActionRowBuilder().addComponents(
-    new ButtonBuilder()
-      .setCustomId('hitaya:calendar')
-      .setLabel('Ouvrir le calendrier')
-      .setEmoji('🎁')
-      .setStyle(ButtonStyle.Danger),
-    new ButtonBuilder()
-      .setCustomId('hitaya:profile')
-      .setLabel('Mon profil')
-      .setEmoji('👤')
-      .setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder()
-      .setCustomId('hitaya:leaderboard')
-      .setLabel('Classement')
-      .setEmoji('🏆')
-      .setStyle(ButtonStyle.Secondary)
+    new ButtonBuilder().setCustomId('hitaya:calendar').setLabel('Ouvrir le calendrier').setEmoji('🎁').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId('hitaya:profile').setLabel('Mon profil').setEmoji('👤').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId('hitaya:leaderboard').setLabel('Classement').setEmoji('🏆').setStyle(ButtonStyle.Secondary)
   ));
 
   return {
