@@ -1,0 +1,21 @@
+HITAYA CHRISTMAS — NOUVEAU PANNEAU DISCORD
+
+Fichiers modifiés / ajoutés :
+- src/bot/ui.js : le panneau /hitaya setup affiche désormais une composition graphique en PNG et conserve les trois vrais boutons Discord.
+- public/assets/hitaya-discord-panel.png : nouveau visuel du panneau.
+
+Important :
+- L'image de fond d'origine public/assets/hitaya-background.webp n'a pas été modifiée.
+- Les interactions hitaya:calendar, hitaya:profile et hitaya:leaderboard ne sont pas modifiées.
+- Les autres panneaux (calendrier, profil, classement et récompense) ne sont pas modifiés.
+- Le panneau utilise une image pour obtenir une présentation riche. Discord ne permet pas de reproduire ces cartes, couleurs et espacements comme des composants natifs indépendants.
+
+Installation :
+1. Arrêter le bot.
+2. Faire une sauvegarde du projet.
+3. Extraire cette archive dans le dossier du projet en fusionnant les dossiers.
+4. Conserver le fichier .env et le dossier data existants.
+5. Relancer avec npm start.
+6. Dans Discord, exécuter /hitaya setup pour publier le nouveau panneau.
+
+Le panneau déjà publié ne se met pas à jour tout seul : /hitaya setup publie un nouveau message.

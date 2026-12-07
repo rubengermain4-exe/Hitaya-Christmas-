@@ -32,54 +32,20 @@ function calendarRows(guildId,userId) {
   return rows;
 }
 function mainPanel() {
+  // Le visuel principal est une image PNG : c’est la seule façon fiable
+  // d’obtenir une mise en page graphique riche dans un message Discord.
+  // Les actions restent de vrais boutons Discord interactifs.
   const c = new ContainerBuilder().setAccentColor(0xD63384);
-  const imagePath = require('node:path').join(__dirname, '../../public/assets/hitaya-background.webp');
-  const imageName = 'hitaya-background.webp';
-  const days = config.endDay - config.startDay + 1;
-  const openUnix = localMidnightUnix(config.eventYear, config.startMonth, config.startDay);
-  const closeUnix = localMidnightUnix(config.eventYear, config.startMonth, config.endDay + 1);
+  const imagePath = require('node:path').join(__dirname, '../../public/assets/hitaya-discord-panel.png');
+  const imageName = 'hitaya-discord-panel.png';
 
-  // En-tête : titre et accroche, dans les limites natives des Components V2.
-  c.addTextDisplayComponents(text(
-    `# 🎄 Hitaya Christmas\n` +
-    `*${days} jours. ${days} surprises. Une magie à débloquer.*`
-  ));
-
-  // Bannière existante conservée telle quelle.
   c.addMediaGalleryComponents(
     new MediaGalleryBuilder().addItems(
       new MediaGalleryItemBuilder()
         .setURL(`attachment://${imageName}`)
-        .setDescription('Bannière Hitaya Christmas')
+        .setDescription('Présentation Hitaya Christmas : calendrier, période, récompenses et participation')
     )
   );
-
-  c.addTextDisplayComponents(text(
-    `Le jardin d’Hitaya s’est paré de neige. Du **${config.startDay} au ${config.endDay} décembre ${config.eventYear}**, ` +
-    `chaque membre dispose de son propre **calendrier de l’Avent** : ouvre une case chaque jour et tente de gagner ` +
-    `des **points casino** ou des **lots exclusifs**.`
-  ));
-
-  c.addSeparatorComponents(new SeparatorBuilder());
-
-  // Informations compactes : Discord ne permet pas de créer des cartes colorées indépendantes dans un embed.
-  c.addTextDisplayComponents(text(
-    `## 📅 Les informations\n` +
-    `**Ouverture :** <t:${openUnix}:D> (<t:${openUnix}:R>)\n` +
-    `**Fin :** <t:${closeUnix}:D>\n` +
-    `**Rythme :** une nouvelle case chaque jour à minuit\n` +
-    `**Récompenses :** points casino et lots premium`
-  ));
-
-  c.addSeparatorComponents(new SeparatorBuilder());
-
-  c.addTextDisplayComponents(text(
-    `## 🎁 Comment participer ?\n` +
-    `1. Chaque jour à minuit, une nouvelle case se débloque.\n` +
-    `2. Appuie sur **Ouvrir le calendrier** pour découvrir ta case.\n` +
-    `3. Récupère ta récompense et suis ta progression dans ton profil.\n\n` +
-    `🏆 **Objectif :** complète les ${days} jours et grimpe au classement !`
-  ));
 
   c.addActionRowComponents(new ActionRowBuilder().addComponents(
     new ButtonBuilder()
