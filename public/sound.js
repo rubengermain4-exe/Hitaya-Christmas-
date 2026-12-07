@@ -17,7 +17,7 @@
   // sous les sons d'interaction. Monte à 0.35 pour plus de présence, descends à 0.18 pour plus de discrétion.
   const MUSIC_LEVEL = 0.25;
   // Quand un son important joue, la musique s'efface un instant : [facteur de volume, durée en secondes]
-  const DUCK = { unwrap: [0.7, 0.9], newGift: [0.65, 1.4], rewardCommon: [0.6, 2.0], rewardRare: [0.5, 2.4], rewardEpic: [0.4, 3.2] };
+  const DUCK = { welcome: [0.7, 1.2], unwrap: [0.7, 0.9], newGift: [0.65, 1.4], rewardCommon: [0.6, 2.0], rewardRare: [0.5, 2.4], rewardEpic: [0.4, 3.2] };
 
   function createEngine(ctx) {
     /* ---------- Chaîne audio : sons -> (sec + réverbération) -> compresseur -> sortie ---------- */
@@ -176,6 +176,12 @@
       modalClose: (t) => tone({ t, freq: 660, freqEnd: 420, dur: 0.12, vol: 0.18, send: 0.1 }),
       sparkleOpen: (t) => arp([N.E5, N.G5, N.C6], { t, step: 0.07, dur: 0.8, vol: 0.16 }),
       soundOn: (t) => arp([N.C6, N.E6], { t, step: 0.08, dur: 0.6, vol: 0.18 }),
+      // Accueil : quelques grelots et une petite montée de cloches, très doux
+      welcome: (t) => {
+        sleigh(t, 7, 0.06, 0.05);
+        arp([N.G5, N.C6, N.E6], { t: t + 0.12, step: 0.1, dur: 1.4, vol: 0.14 });
+        sparkle({ t: t + 0.4, n: 5, span: 0.6, vol: 0.05 });
+      },
       // Mode démo
       demoOn: (t) => arp([N.G5, N.C6, N.E6], { t, step: 0.06, dur: 0.6, vol: 0.15 }),
       demoOff: (t) => arp([N.E6, N.C6, N.G5], { t, step: 0.06, dur: 0.6, vol: 0.15 }),
@@ -245,7 +251,7 @@
   try { const s = localStorage.getItem(KEY); if (s !== null) enabled = s === 'on'; } catch (e) { /* stockage indisponible */ }
   let musicOn = true;       // la musique a son propre réglage, indépendant des sons d'interaction
   try { const m = localStorage.getItem(MKEY); if (m !== null) musicOn = m === 'on'; } catch (e) { /* idem */ }
-  let musicBuf = null, musicLoading = false;
+  let musicBuf = null, musicLoading = false, welcomed = false;
 
   function startMusic() {
     if (!musicOn || !ctx || !engine || !musicBuf || ctx.state !== 'running') return;
@@ -263,6 +269,11 @@
     startMusic();
   }
 
+  // Dès que le navigateur autorise l'audio : musique + son d'accueil (une seule fois).
+  function onRunning() {
+    startMusic();
+    if (!welcomed && enabled && !document.hidden) { welcomed = true; try { engine.play('welcome', ctx.currentTime + 0.05); } catch (e) { /* idem */ } }
+  }
   function unlock() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -270,8 +281,19 @@
       try { ctx = new AC(); engine = createEngine(ctx); } catch (e) { ctx = null; engine = null; return; }
     }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    if (!ctx.onstatechange) ctx.onstatechange = () => { if (ctx.state === 'running') startMusic(); };
+    if (!ctx.onstatechange) ctx.onstatechange = () => { if (ctx.state === 'running') onRunning(); };
     if (musicOn) { if (musicBuf) startMusic(); else loadMusic(); }
+    if (ctx.state === 'running') onRunning();
+  }
+  // Démarrage automatique : on essaie sans attendre de clic. Si le navigateur refuse, on réessaie
+  // quelques secondes, et le premier clic ou la première touche prend le relais (voir plus bas).
+  function autostart() {
+    unlock();
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (!ctx || ctx.state === 'running' || ++tries > 10) { clearInterval(timer); return; }
+      if (!document.hidden) ctx.resume().catch(() => {});
+    }, 1000);
   }
   // Onglet caché : la musique se met en pause (économie de batterie), elle reprend au retour.
   document.addEventListener('visibilitychange', () => {
@@ -314,8 +336,9 @@
   }
 
   window.HitayaSound = {
-    play, reward, unlock,
+    play, reward, unlock, autostart,
     isEnabled: () => enabled, setEnabled, toggle: () => setEnabled(!enabled),
     isMusicEnabled: () => musicOn, setMusic, toggleMusic: () => setMusic(!musicOn)
   };
+  window.HitayaSound.autostart();
 })(typeof window !== 'undefined' ? window : globalThis);
