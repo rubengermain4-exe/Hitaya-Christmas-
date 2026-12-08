@@ -1,0 +1,16 @@
+HITAYA CHRISTMAS — Refonte de l’Activity Discord
+
+Ce correctif remplace uniquement :
+- public/activity.html
+- public/activity.css
+- public/activity.js
+
+L’Activity reste intégrée au bot d’origine. Le SDK Discord, les appels à l’API, le calendrier, les ouvertures, les récompenses, le classement et le mode démo sont conservés. Les nouvelles animations respectent prefers-reduced-motion et s’adaptent aux fenêtres compactes de Discord.
+
+Installation
+1. Fais une sauvegarde des trois fichiers actuels.
+2. Décompresse ce paquet à la racine du projet Hitaya original et accepte le remplacement de ces trois fichiers.
+3. Garde ton fichier .env et le dossier data existants. Ils ne sont pas inclus dans ce correctif.
+4. Redémarre le projet original depuis un runtime Node persistant avec npm start, puis ferme et relance l’Activity dans Discord.
+
+Ce correctif ne démarre pas le bot et ne déploie rien. Un serveur de fichiers statiques ou un build Vite seul ne lance pas la connexion Discord du bot.

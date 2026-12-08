@@ -197,17 +197,20 @@
   }
   function renderDoors() {
     const box = $('#doors');
+    const firstPaint = box.dataset.intro !== 'done';
     box.textContent = '';
     const { days, status } = calendar;
     $('#tagline').textContent = days.length + ' jours. ' + days.length + ' surprises.';
     $('#total').textContent = String(days.length);
     $('#opened').textContent = String(days.filter((d) => d.claimed).length);
     $('#profile-opened').textContent = String(days.filter((d) => d.claimed).length);
-    for (const item of days) {
+    for (const [index, item] of days.entries()) {
       const st = dayState(item.day, item.claimed, status);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'door is-' + st;
+      btn.style.setProperty('--door-delay', `${index * 24}ms`);
+      if (firstPaint) btn.classList.add('is-intro');
       btn.dataset.day = String(item.day);
       const label = { open: 'ouverte' + (item.reward ? ' : ' + item.reward : ''), today: 'disponible, à ouvrir', missed: 'manquée', future: 'pas encore disponible' }[st];
       btn.setAttribute('aria-label', 'Case du ' + dateLabel(item.day) + ', ' + label);
@@ -241,6 +244,7 @@
       }
       box.append(btn);
     }
+    box.dataset.intro = 'done';
     const last = (calendar.history || []).slice(-1)[0];
     $('#last-reward').textContent = last
       ? 'Dernier cadeau : ' + last.reward_label + ' (case du ' + dateLabel(last.day) + ').'
@@ -312,6 +316,24 @@
     if (wasOpen && !silent) Sound.play('modalClose');
     if (el.id === 'board' || el.id === 'rewards-dialog') setActiveNav('nav-calendar');
   }
+  function burstConfetti() {
+    const host = $('#reward .dialog');
+    const colors = ['#ffd580', '#ff5f98', '#fff8f3', '#a9e6d0', '#ff9dbd'];
+    for (let i = 0; i < 24; i += 1) {
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - .5) * .16;
+      const radius = 58 + Math.random() * 78;
+      const piece = document.createElement('i');
+      piece.className = 'confetti-piece';
+      piece.setAttribute('aria-hidden', 'true');
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.setProperty('--x', `${Math.round(Math.cos(angle) * radius)}px`);
+      piece.style.setProperty('--y', `${Math.round(Math.sin(angle) * radius)}px`);
+      piece.style.setProperty('--spin', `${Math.round(Math.random() * 540 - 270)}deg`);
+      piece.style.setProperty('--delay', `${Math.round(Math.random() * 100)}ms`);
+      host.append(piece);
+      window.setTimeout(() => piece.remove(), 1650);
+    }
+  }
   function askOpen(day) {
     pendingDay = day;
     $('#confirm-text').textContent = 'La case du ' + dateLabel(day) + ' contient une surprise. Tu ne pourras l’ouvrir qu’une seule fois.';
@@ -331,6 +353,7 @@
           : 'Mode démo : tu as ' + fmtInt(demo.points) + ' points casino fictifs. Rien n’est enregistré.';
         $('#reward-note').textContent += ' +' + ptsText(metaOf({ reward_id: roll.id }).rank) + ' au classement.';
         openModal($('#reward'));
+        burstConfetti();
         Sound.reward(metaOf({ reward_id: roll.id }).rank);
         demoRender();
         return;
@@ -343,6 +366,7 @@
         : 'Tu as maintenant ' + fmtInt(r.balance) + ' points casino.';
       if (r.rank) $('#reward-note').textContent += ' +' + ptsText(r.rank) + ' au classement.';
       openModal($('#reward'));
+      burstConfetti();
       Sound.reward(r.rank);
       await load();
     } catch (e) {
