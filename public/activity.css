@@ -413,3 +413,7 @@ body.demo-mode .toast { bottom: 84px; }
 
 /* Neige */
 #snow-canvas{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block;border:0;margin:0;padding:0;background:transparent;z-index:15;pointer-events:none}
+/* Les cadeaux manqués restent récupérables jusqu'à la fin de l'événement. */
+.doors .door.is-missed { cursor: pointer; filter: grayscale(.35) brightness(.82); }
+.doors .door.is-missed:hover { filter: grayscale(.05) brightness(1.12); transform: translateY(-3px) scale(1.02); }
+.doors .door.is-missed .state { color: #ffe0a8; }

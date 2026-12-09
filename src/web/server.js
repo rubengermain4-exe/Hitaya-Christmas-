@@ -97,16 +97,17 @@ app.get('/api/calendar',requireAuth,(req,res)=>{
   let nextOpenAt=null; // moment (ms) de la prochaine ouverture, pour le compte à rebours
   if(status.before)nextOpenAt=localMidnightUnix(config.eventYear,config.startMonth,config.startDay)*1000;
   else if(status.inPeriod&&status.availableDay<config.endDay)nextOpenAt=localMidnightUnix(config.eventYear,config.startMonth,status.availableDay+1)*1000;
-  res.json({days:getCalendar(config.guildId,req.user.id,config.eventYear,config.startDay,config.endDay),status,nextOpenAt,history:getClaimHistory(config.guildId,req.user.id,config.eventYear)});
+  res.json({days:getCalendar(config.guildId,req.user.id,config.eventYear,config.startDay,config.endDay),status,nextOpenAt,history:getClaimHistory(config.guildId,req.user.id,config.eventYear),stocks:config.stocks});
 });
 app.post('/api/claim',requireAuth,async(req,res)=>{
   const status=eventStatus();const day=Number(req.body.day);
-  if(!status.inPeriod||status.availableDay!==day)return res.status(400).json({error:'Cette case n’est pas disponible aujourd’hui.'});
+  const canOpen = Number.isInteger(day) && day >= config.startDay && day <= config.endDay && !status.before && (status.after || (status.inPeriod && day <= status.availableDay));
+  if(!canOpen)return res.status(400).json({error:'Cette case n’est pas encore disponible.'});
   const member=await isMember(req.user.id);
   if(member===null)return res.status(503).json({error:'Le bot n’est pas encore connecté. Réessaie dans un instant.'});
   if(!member)return res.status(403).json({error:'Tu dois être membre du serveur Discord pour participer.'});
   const u=req.user;
-  const result=claimDay({guildId:config.guildId,userId:u.id,username:u.username,avatar:u.avatar,year:config.eventYear,day,stockConfig:config.stocks});
+  const result=claimDay({guildId:config.guildId,userId:u.id,username:u.username,avatar:u.avatar,year:config.eventYear,day,drawDay:status.inPeriod?status.availableDay:config.endDay,stockConfig:config.stocks});
   if(!result.ok)return res.status(409).json({error:'Tu as déjà ouvert cette case.'});
   res.json({ok:true,reward:result.reward.label,points:result.points,balance:result.balance,type:result.reward.type,rank:result.reward.rank});
 });

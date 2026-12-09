@@ -123,13 +123,13 @@ function randomReward(pool) {
   return pool[pool.length - 1];
 }
 
-function claimDay({ guildId, userId, username, avatar, year, day, stockConfig = config.stocks }) {
+function claimDay({ guildId, userId, username, avatar, year, day, drawDay = day, stockConfig = config.stocks }) {
   const tx = db.transaction(() => {
     upsertUser.run({ guildId, userId, username, avatar: avatar || null });
     const existing = getClaim.get(guildId, userId, year, day);
     if (existing) return { ok: false, reason: 'ALREADY_CLAIMED', claim: existing };
 
-    const pool = buildAvailablePool({ guildId, year, day, stockConfig });
+    const pool = buildAvailablePool({ guildId, year, day: drawDay, stockConfig });
     const reward = randomReward(pool);
     if (reward.premium) {
       const stock = stockRow.get(guildId, year, reward.id);

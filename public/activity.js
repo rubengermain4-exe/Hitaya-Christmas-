@@ -15,15 +15,15 @@
 
   /* ---------- Barème du classement (même table que le serveur : src/db/rewards.js) ---------- */
   const REWARD_META = {
-    points_250:  { label: '250 points casino',   icon: 'casino',     casino: 250, rank: 1 },
-    points_500:  { label: '500 points casino',   icon: 'casino',     casino: 500, rank: 2 },
-    points_1000: { label: '1 000 points casino', icon: 'casino',     casino: 1000, rank: 3 },
-    decoration:  { label: 'Décoration (4,99 €)', icon: 'decoration', rank: 4 },
-    nitro_999:   { label: 'Nitro (9,99 €)',      icon: 'nitro',      rank: 5 },
-    robux_200:   { label: '200 Robux',           icon: 'robux',      rank: 6 },
-    robux_500:   { label: '500 Robux',           icon: 'robux',      rank: 7 },
-    robux_800:   { label: '800 Robux',           icon: 'robux',      rank: 8 },
-    nitro_9999:  { label: 'Nitro (99,99 €)',     icon: 'nitro',      rank: 9 }
+    points_250:  { label: '250 points casino', icon: 'casino', casino: 250, rank: 1 },
+    points_500:  { label: '500 points casino', icon: 'casino', casino: 500, rank: 2 },
+    points_1000: { label: '1 000 points casino', icon: 'casino', casino: 1000, rank: 3 },
+    decoration:  { label: 'Décoration Discord', icon: 'decoration', rank: 4 },
+    nitro_999:   { label: 'Nitro (9,99 €)', icon: 'nitro', rank: 5 },
+    robux_400:   { label: '400 Robux', icon: 'robux', rank: 6 },
+    robux_800:   { label: '800 Robux', icon: 'robux', rank: 7 },
+    robux_1200:  { label: '1 200 Robux', icon: 'robux', rank: 8 },
+    nitro_9999:  { label: 'Nitro (99,99 €)', icon: 'nitro', rank: 9 }
   };
   function metaOf(entry) {
     if (entry.reward_id && REWARD_META[entry.reward_id]) return REWARD_META[entry.reward_id];
@@ -31,28 +31,57 @@
   }
   const ptsText = (n) => n + ' pt' + (n > 1 ? 's' : '');
 
-  /* ---------- Mode démo : 100 % local, rien n'est envoyé au serveur ---------- */
-  const DEMO_REWARDS = [
-    { id: 'points_250', label: '250 points casino', type: 'points', points: 250, weight: 700000 },
-    { id: 'points_500', label: '500 points casino', type: 'points', points: 500, weight: 200000 },
-    { id: 'points_1000', label: '1 000 points casino', type: 'points', points: 1000, weight: 99125 },
-    { id: 'decoration', label: 'Décoration (4,99 €)', type: 'physical', weight: 500 },
-    { id: 'nitro_999', label: 'Nitro (9,99 €)', type: 'physical', weight: 200 },
-    { id: 'robux_200', label: '200 Robux', type: 'physical', weight: 100 },
-    { id: 'robux_500', label: '500 Robux', type: 'physical', weight: 50 },
-    { id: 'robux_800', label: '800 Robux', type: 'physical', weight: 20 },
-    { id: 'nitro_9999', label: 'Nitro (99,99 €)', type: 'physical', weight: 5 }
+  /* ---------- Mode démo : mêmes poids, stocks et paliers que le moteur serveur ---------- */
+  const DEMO_CASINO = [
+    { id: 'points_250', label: '250 points casino', type: 'points', points: 250, weight: 700000, rank: 1 },
+    { id: 'points_500', label: '500 points casino', type: 'points', points: 500, weight: 200000, rank: 2 },
+    { id: 'points_1000', label: '1 000 points casino', type: 'points', points: 1000, weight: 99125, rank: 3 }
   ];
+  const DEMO_PREMIUM = [
+    { id: 'decoration', label: 'Décoration Discord', initialPercent: 2.5, releases: [{id:'decoration_s1',start:10,end:15,quantity:1},{id:'decoration_s2',start:16,end:20,quantity:2},{id:'decoration_s3',start:21,end:26,quantity:1},{id:'decoration_s4',start:27,end:31,quantity:2}] },
+    { id: 'nitro_999', label: 'Nitro (9,99 €)', initialPercent: 1, releases: [{id:'nitro_999_s1',start:10,end:15,quantity:1},{id:'nitro_999_s2',start:16,end:20,quantity:1},{id:'nitro_999_s3',start:21,end:26,quantity:1},{id:'nitro_999_s4',start:27,end:31,quantity:2}] },
+    { id: 'robux_400', label: '400 Robux', initialPercent: 1, releases: [{id:'robux_400_s1',start:10,end:15,quantity:1},{id:'robux_400_s2',start:16,end:20,quantity:1},{id:'robux_400_s3',start:21,end:26,quantity:1},{id:'robux_400_s4',start:27,end:31,quantity:1}] },
+    { id: 'robux_800', label: '800 Robux', initialPercent: 0.5, releases: [{id:'robux_800_s2',start:16,end:20,quantity:1},{id:'robux_800_s3',start:21,end:26,quantity:1},{id:'robux_800_s4',start:27,end:31,quantity:1}] },
+    { id: 'robux_1200', label: '1 200 Robux', initialPercent: 0.2, releases: [{id:'robux_1200_s3',start:21,end:26,quantity:1},{id:'robux_1200_s4',start:27,end:31,quantity:1}] },
+    { id: 'nitro_9999', label: 'Nitro (99,99 €)', initialPercent: 0.05, releases: [{id:'nitro_9999_s4',start:27,end:31,quantity:1}] }
+  ];
+  const DEMO_STOCK = { decoration: 6, nitro_999: 5, robux_400: 4, robux_800: 3, robux_1200: 2, nitro_9999: 1 };
   let demo = null;   // null = mode normal ; sinon { day, claimed, points, history, clockEnd, real }
 
   function demoBounds() {
     const days = demo.real.calendar.days;
     return { first: days[0].day, last: days[days.length - 1].day };
   }
-  function demoRoll() {
-    let r = Math.random() * 1000000;
-    for (const reward of DEMO_REWARDS) { if (r < reward.weight) return reward; r -= reward.weight; }
-    return DEMO_REWARDS[0];
+  function demoBuildPool(day) {
+    const pool = DEMO_CASINO.map((reward) => ({ ...reward, premium: false, releaseId: null }));
+    for (const reward of DEMO_PREMIUM) {
+      let assigned = 0;
+      for (const release of reward.releases) {
+        if (day < release.start) continue;
+        const stockLimit = Math.max(0, Math.floor(demo.real.calendar.stocks?.[reward.id] ?? DEMO_STOCK[reward.id]));
+        const configured = Math.min(release.quantity, Math.max(0, stockLimit - assigned));
+        assigned += release.quantity;
+        const won = demo.wins[release.id] || 0;
+        const remaining = Math.max(0, configured - won);
+        if (!remaining) continue;
+        const percent = reward.initialPercent + Math.max(0, day - release.end) * 10;
+        const weight = Math.max(1, Math.round(percent * 10000));
+        for (let i = 0; i < remaining; i++) {
+          pool.push({ id: reward.id, label: reward.label, type: 'physical', premium: true, rank: REWARD_META[reward.id].rank, releaseId: release.id, weight });
+        }
+      }
+    }
+    return pool;
+  }
+  function demoRoll(day) {
+    const pool = demoBuildPool(day);
+    const total = pool.reduce((sum, reward) => sum + reward.weight, 0);
+    let ticket = Math.floor(Math.random() * total);
+    for (const reward of pool) {
+      if (ticket < reward.weight) return reward;
+      ticket -= reward.weight;
+    }
+    return pool[pool.length - 1];
   }
   function demoRender() {
     const { first, last } = demoBounds();
@@ -71,7 +100,7 @@
   }
   function demoReset() {
     demo.day = demoBounds().first;
-    demo.claimed = {}; demo.points = 0; demo.history = [];
+    demo.claimed = {}; demo.wins = {}; demo.points = 0; demo.history = [];
     demo.clockEnd = Date.now() + 86400000;
     demoRender();
   }
@@ -86,15 +115,18 @@
     return demo.history.reduce((sum, h) => sum + metaOf(h).rank, 0);
   }
   function demoClaim(day) {
-    const roll = demoRoll();
+    if (demo.claimed[day]) throw new Error('Ce cadeau a déjà été ouvert dans la simulation.');
+    if (day > demo.day) throw new Error('Ce cadeau n’est pas encore disponible dans la simulation.');
+    const roll = demoRoll(Math.min(demo.day, demoBounds().last));
     demo.claimed[day] = roll.label;
+    if (roll.premium) demo.wins[roll.releaseId] = (demo.wins[roll.releaseId] || 0) + 1;
     if (roll.type === 'points') demo.points += roll.points;
     demo.history.push({ day, reward_id: roll.id, reward_label: roll.label, reward_type: roll.type });
     return roll;
   }
   function enterDemo() {
     if (demo || !calendar || !me || !calendar.days.length) return;
-    demo = { day: calendar.days[0].day, claimed: {}, points: 0, history: [], clockEnd: Date.now() + 86400000, real: { me, calendar } };
+    demo = { day: calendar.days[0].day, claimed: {}, wins: {}, points: 0, history: [], clockEnd: Date.now() + 86400000, real: { me, calendar } };
     document.body.classList.add('demo-mode');
     $('#demo-bar').hidden = false;
     demoRender();
@@ -212,7 +244,7 @@
       const label = { open: 'ouverte' + (item.reward ? ' : ' + item.reward : ''), today: 'disponible, à ouvrir', missed: 'manquée', future: 'pas encore disponible' }[st];
       btn.setAttribute('aria-label', 'Case du ' + dateLabel(item.day) + ', ' + label);
       if (st === 'open' && item.reward) btn.title = item.reward;
-      if (st !== 'today') btn.setAttribute('aria-disabled', 'true');
+      if (st !== 'today' && st !== 'missed') btn.setAttribute('aria-disabled', 'true');
       const gift = document.createElement('img');
       gift.className = 'gift-illustration';
       gift.src = '/assets/gifts/gift-' + String(item.day - 9).padStart(2, '0') + '.png';
@@ -235,7 +267,7 @@
       } else if (st === 'future') {
         btn.addEventListener('click', () => { Sound.play('denied'); toast('Cette case s’ouvrira le ' + dateLabel(item.day) + ' à minuit.', true); });
       } else if (st === 'missed') {
-        btn.addEventListener('click', () => { Sound.play('denied'); toast('Cette case n’a pas été ouverte à temps et ne peut plus l’être.', true); });
+        btn.addEventListener('click', () => askOpen(item.day));
       } else if (item.reward) {
         btn.addEventListener('click', () => { Sound.play('tap'); toast('Case du ' + dateLabel(item.day) + ' : ' + item.reward, true); });
       }
@@ -244,7 +276,7 @@
     const last = (calendar.history || []).slice(-1)[0];
     $('#last-reward').textContent = last
       ? 'Dernier cadeau : ' + last.reward_label + ' (case du ' + dateLabel(last.day) + ').'
-      : 'Les cases manquées ne peuvent pas être récupérées.';
+      : 'Les cadeaux des jours précédents restent disponibles : tu peux les récupérer à tout moment pendant l’événement.';
   }
   function renderUser() {
     const u = me.user;
@@ -314,7 +346,7 @@
   }
   function askOpen(day) {
     pendingDay = day;
-    $('#confirm-text').textContent = 'La case du ' + dateLabel(day) + ' contient une surprise. Tu ne pourras l’ouvrir qu’une seule fois.';
+    $('#confirm-text').textContent = 'Le cadeau du ' + dateLabel(day) + ' est toujours disponible. Tu peux le récupérer maintenant ; chaque cadeau ne peut être ouvert qu’une seule fois.';
     openModal($('#confirm'));
   }
   async function confirmOpen() {

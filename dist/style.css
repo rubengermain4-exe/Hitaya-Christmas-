@@ -38,3 +38,5 @@ body{background-color:#160D25}
 .day.claimed{background:linear-gradient(145deg,#286c61,#153b42)}
 .day:hover:not(:disabled){box-shadow:0 0 25px rgba(124,76,160,.48);border-color:#D9B8F0}
 .toast{background:#21132F;border-color:#C9A7E8}
+
+.day.missed{border-color:rgba(255,203,114,.55);background:linear-gradient(145deg,rgba(112,68,88,.94),rgba(43,24,54,.98));opacity:1}.day.missed .state{color:#ffdfaa}.day.missed:hover:not(:disabled){border-color:#ffcb72;box-shadow:0 0 22px rgba(255,180,100,.28)}

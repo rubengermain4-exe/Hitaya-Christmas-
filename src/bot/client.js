@@ -31,9 +31,10 @@ client.on('interactionCreate',async interaction=>{
       const day=Number(param);
       const status=eventStatus();
       if(!Number.isInteger(day) || day<config.startDay || day>config.endDay) return interaction.reply({content:'Case invalide.',ephemeral:true});
-      if(!status.inPeriod || status.availableDay!==day) return interaction.reply({content:'Cette case n’est pas encore disponible, ou la journée est terminée.',ephemeral:true});
-      const result=claimDay({guildId:interaction.guildId,userId:interaction.user.id,username:interaction.user.username,avatar:interaction.user.displayAvatarURL(),year:config.eventYear,day,stockConfig:config.stocks});
-      if(!result.ok) return interaction.reply({content:'Tu as déjà ouvert ta case du jour. Reviens demain à minuit !',ephemeral:true});
+      const canOpen = Number.isInteger(day) && day>=config.startDay && day<=config.endDay && !status.before && (status.after || (status.inPeriod && day<=status.availableDay));
+      if(!canOpen) return interaction.reply({content:'Cette case n’est pas encore disponible.',ephemeral:true});
+      const result=claimDay({guildId:interaction.guildId,userId:interaction.user.id,username:interaction.user.username,avatar:interaction.user.displayAvatarURL(),year:config.eventYear,day,drawDay:status.inPeriod?status.availableDay:config.endDay,stockConfig:config.stocks});
+      if(!result.ok) return interaction.reply({content:'Tu as déjà ouvert ce cadeau.',ephemeral:true});
       return interaction.reply(rewardPanel(result.reward,result.balance));
     }
   } catch(error) {

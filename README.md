@@ -92,7 +92,7 @@ Les valeurs `STOCK_*` du fichier `.env` permettent de réduire le stock maximal 
 - `EVENT_YEAR=` vide = année courante du serveur Node.
 - Pour tester hors période, définis par exemple `EVENT_YEAR=2026` et adapte la date système ou la logique de test. En production, ne change pas l'année au milieu d'un événement.
 
-Le calendrier n'autorise l'ouverture que le jour courant, entre le 10 et le 31 décembre. Les cases passées non ouvertes ne peuvent pas être récupérées.
+Le calendrier autorise l’ouverture du cadeau du jour et la récupération de toute case précédente non ouverte. Les cases futures restent verrouillées. Les cadeaux manqués restent récupérables après le 31 décembre ; le calcul du tirage est alors plafonné au 31 décembre. Pour conserver l’accès à l’événement 2026 après le changement d’année et un redémarrage du serveur, fixe `EVENT_YEAR=2026` dans `.env`.
 
 ## Sécurité et déploiement
 
@@ -109,3 +109,9 @@ Le calendrier n'autorise l'ouverture que le jour courant, entre le 10 et le 31 d
 - Les quêtes de messages/vocal, les badges et les rôles automatiques sont prévus pour une phase ultérieure et ne sont pas encore activés dans cette base.
 - Le calendrier Web et le bot partagent SQLite et doivent tourner sur le même serveur/disque persistant.
 - Les points casino sont virtuels dans cette version. Toute conversion en argent ou en biens doit être étudiée séparément avant activation.
+
+
+## Règles du calendrier
+- Les cases des jours précédents restent ouvrables tant qu'elles n'ont pas été réclamées, y compris après la fin de l'événement.
+- Les probabilités Premium sont calculées à la date réelle de l'ouverture (ou au 31 décembre après l'événement), même lorsqu'un joueur récupère un cadeau manqué.
+- Le mode démo simule localement les mêmes récompenses, stocks, périodes de déblocage et augmentations quotidiennes que le moteur réel. Les données de démonstration ne sont jamais enregistrées dans SQLite.

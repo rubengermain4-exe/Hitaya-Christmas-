@@ -1,19 +1,10 @@
 <!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#11101a" />
-    <meta name="description" content="Hitaya — une surprise, une légende. L’expérience de décembre de la communauté Hitaya." />
-    <link rel="icon" type="image/svg+xml" href="/hitaya-mark.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <title>HITAYA — L’hiver se joue ici</title>
-    <script type="module" crossorigin src="/assets/index-BDiU__1U.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Bmb-0wwU.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#180e2b"><title>Hitaya Christmas</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="veil"></div><header class="topbar"><a class="brand" href="/">✦ HITAYA <span>CHRISTMAS</span></a><div class="top-actions"><span class="season">10 — 31 DÉCEMBRE</span><div id="user-area"><a class="login" href="/auth/discord">Connexion Discord</a></div></div></header>
+<main class="layout"><aside class="side"><div class="mascot">❄</div><h2>Un hiver magique</h2><p>22 jours, 22 surprises. Chaque jour réserve son mystère.</p><nav><a class="active" href="#calendar">🎁 Calendrier</a><a href="#rewards">✨ Récompenses</a><a href="#ranking">🏆 Classement</a><a href="#profile">👤 Mon profil</a></nav><div class="side-note">Tu peux récupérer les cadeaux des jours précédents si tu as manqué une journée.</div></aside>
+<section class="content"><div class="hero"><div><p class="eyebrow">ÉVÉNEMENT DE NOËL</p><h1>Hitaya <em>Christmas</em></h1><p class="subtitle">Le calendrier de l’Avent commence ici.</p></div><div class="countdown"><span>PROCHAINE OUVERTURE</span><strong id="countdown">--:--:--</strong><small id="today-label">Du 10 au 31 décembre</small></div></div>
+<div class="welcome"><div><strong id="welcome-title">Bienvenue dans le jardin d’Hitaya</strong><p id="welcome-text">Connecte-toi avec Discord pour suivre ta progression et ouvrir ta case quotidienne.</p></div><a class="login" id="welcome-login" href="/auth/discord">Se connecter</a></div>
+<section id="calendar" class="panel"><div class="section-head"><div><p class="eyebrow">TON RENDEZ-VOUS QUOTIDIEN</p><h2>Le calendrier <span>10—31</span></h2></div><div class="progress"><b id="progress-count">0 / 22</b><small>cases ouvertes</small></div></div><div id="calendar-grid" class="calendar-grid"></div><p class="hint">Une case se débloque chaque jour à 00h00 (heure de Paris). Les cadeaux manqués restent récupérables tant qu’ils ne sont pas ouverts.</p></section>
+<div class="lower"><section id="rewards" class="panel"><p class="eyebrow">TRÉSORS D’HIVER</p><h2>Récompenses possibles</h2><div class="rewards"><div>💎<b>Points casino</b><small>250 · 500 · 1 000</small></div><div>🎀<b>Décoration</b><small>Lot exclusif</small></div><div>🚀<b>Robux</b><small>400 · 800 · 1 200</small></div><div>🌟<b>Nitro</b><small>9,99 € · 99,99 €</small></div></div></section><section id="profile" class="panel"><p class="eyebrow">TA COLLECTION</p><h2>Mon profil</h2><div class="profile-line"><span>Points casino</span><b id="points">—</b></div><div class="profile-line"><span>Cases ouvertes</span><b id="opened">—</b></div><div id="last-reward" class="last-reward">Connecte-toi pour consulter tes gains.</div></section></div>
+<section id="ranking" class="panel"><div class="section-head"><div><p class="eyebrow">LES ESPRITS LES PLUS ASSIDUS</p><h2>Classement</h2></div><button id="refresh-ranking" class="ghost">Actualiser</button></div><ol id="leaderboard" class="leaderboard"><li>Connecte-toi pour voir le classement.</li></ol></section>
+<footer>HITAYA CHRISTMAS · Un événement communautaire · 10—31 décembre</footer></section></main><div id="toast" class="toast" role="status"></div><script src="/app.js" defer></script></body></html>

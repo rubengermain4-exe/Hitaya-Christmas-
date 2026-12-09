@@ -1,0 +1,19 @@
+HITAYA CHRISTMAS — PATCH MODE DEMO + CADEAUX MANQUÉS
+
+Ce patch met à jour le mode démo et autorise la récupération des cases précédentes non ouvertes.
+
+INSTALLATION
+1. Arrête le bot / serveur web.
+2. Décompresse ce ZIP à la racine de ton projet Hitaya Christmas en acceptant le remplacement des fichiers.
+3. Ne remplace PAS ton fichier .env ni le dossier data/ (base SQLite et sessions).
+4. Si tu veux permettre les récupérations après le changement d’année, ajoute `EVENT_YEAR=2026` dans ton `.env` pour conserver le calendrier de l’événement 2026.
+5. Redémarre le bot et le serveur web.
+
+FONCTIONNEMENT
+- Le mode démo reprend les récompenses, les dates de déblocage, les poids, les stocks configurés et l'escalade quotidienne du moteur réel.
+- La démo reste locale au navigateur et n'écrit rien dans SQLite.
+- Une case antérieure non ouverte peut être récupérée pendant l'événement et après le 31 décembre.
+- Les probabilités utilisées pour une case récupérée sont celles du jour où le joueur l'ouvre. Après le 31 décembre, le calcul est plafonné au 31 décembre.
+- Une case ne peut toujours être ouverte qu'une seule fois.
+
+Les fichiers src/ et public/ sont les sources utilisées par le serveur Node. Les copies dist/ ont aussi été synchronisées.

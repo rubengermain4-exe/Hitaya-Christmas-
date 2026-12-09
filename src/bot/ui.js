@@ -18,12 +18,13 @@ function calendarRows(guildId,userId) {
   for(let i=0;i<days.length;i+=5) {
     const buttons=days.slice(i,i+5).map(item=> {
       const isToday=status.availableDay===item.day;
+      const canRecover=!item.claimed && !status.before && (status.after || (status.inPeriod && item.day<status.availableDay));
       let label=String(item.day);
       let style=ButtonStyle.Secondary;
       let disabled=true;
       if(item.claimed) { label=`✓ ${item.day}`; style=ButtonStyle.Success; }
       else if(isToday) { label=`🎁 ${item.day}`; style=ButtonStyle.Primary; disabled=false; }
-      else if(status.availableDay && item.day < status.availableDay) { label=`⌛ ${item.day}`; }
+      else if(canRecover) { label=`↻ ${item.day}`; style=ButtonStyle.Primary; disabled=false; }
       else { label=`🔒 ${item.day}`; }
       return new ButtonBuilder().setCustomId(`hitaya:open:${item.day}`).setLabel(label).setStyle(style).setDisabled(disabled);
     });
@@ -95,9 +96,9 @@ function mainPanel() {
 function calendarPanel(guildId,userId) {
   const status=eventStatus();
   const c=container();
-  c.addTextDisplayComponents(text('# 🎁 Ton calendrier de l’Avent\nChaque case correspond à une journée. Seule la case du jour peut être ouverte.'));
+  c.addTextDisplayComponents(text('# 🎁 Ton calendrier de l’Avent\nOuvre le cadeau du jour ou récupère les cadeaux des journées précédentes que tu as manquées.'));
   c.addSeparatorComponents(new SeparatorBuilder());
-  c.addTextDisplayComponents(text(`**Période :** 10–31 décembre ${config.eventYear}\n**Aujourd’hui :** ${status.inPeriod ? `${status.availableDay} décembre` : 'Hors période de l’événement'}\n**Fuseau horaire :** ${config.timezone}`));
+  c.addTextDisplayComponents(text(`**Période :** 10–31 décembre ${config.eventYear}\n**Aujourd’hui :** ${status.inPeriod ? `${status.availableDay} décembre` : 'Hors période de l’événement'}\n**Récupération :** les cadeaux manqués restent ouvrables.\n**Fuseau horaire :** ${config.timezone}`));
   const rows=calendarRows(guildId,userId);
   // Les 22 cases occupent cinq rangées ; le bouton Retour tient dans la dernière rangée.
   rows[rows.length-1].addComponents(new ButtonBuilder().setCustomId('hitaya:home').setLabel('Retour').setStyle(ButtonStyle.Secondary));
