@@ -6,9 +6,11 @@ Bot Discord + calendrier Web interactif, avec Discord.js, Components V2, Express
 
 - Calendrier du 10 au 31 décembre (22 cases).
 - Une ouverture par membre et par jour, avec vérification côté serveur et contrainte SQL anti-doublon.
-- Fuseau horaire configurable, par défaut `Europe/Paris`.
-- Tirage pondéré avec les pourcentages fournis : 70 %, 20 %, 9,9125 %, 0,05 %, 0,02 %, 0,01 %, 0,005 %, 0,002 %, 0,0005 %.
-- Stocks premium plafonnés. Si un lot premium est épuisé, le gain est remplacé par 1 000 points casino virtuels.
+- Fuseau horaire configurable, par défaut `Africa/Libreville`.
+- Tirage pondéré et normalisé à chaque ouverture : un seul lot est attribué, même lorsque les poids bruts dépassent 100 %.
+- Récompenses Premium débloquées en quatre périodes (10–15, 16–20, 21–26 et 27–31 décembre).
+- Chaque exemplaire Premium possède son propre poids initial et gagne +10 points de pourcentage par jour après la fin de sa période de déblocage, jusqu’à ce qu’il soit remporté.
+- Les exemplaires gagnés sont retirés individuellement du stock ; un lot épuisé ne participe plus au tirage.
 - Bot Discord avec panneau d’accueil Components V2 illustré par l’image Hitaya fournie, calendrier, profil, classement et commandes de gestion.
 - Application Web avec connexion Discord OAuth2, calendrier, profil et classement.
 - SQLite en mode WAL et transaction atomique pour les ouvertures concurrentes.
@@ -64,26 +66,29 @@ npm start
 - Dans ton serveur Discord : `/hitaya setup`
 - Statistiques admin : `/hitaya-stats`
 
-## Configuration des lots
+## Système de drop
 
-Les poids sont dans `src/db/rewards.js`. Leur somme doit rester égale à 1 000 000 (100 %).
+Les poids bruts sont définis dans `src/db/rewards.js`. Le moteur additionne les poids des récompenses disponibles, puis les normalise proportionnellement pour chaque ouverture. Les trois récompenses Casino conservent leurs rapports historiques (70 / 20 / 9,9125) ; leurs probabilités finales évoluent donc avec les récompenses Premium disponibles.
 
-Stocks par défaut (à modifier dans `.env`) :
+Taux initiaux Premium :
 
-| Lot | Stock maximal |
-|---|---:|
-| Décoration 4,99 € | 22 |
-| Nitro 9,99 € | 9 |
-| 200 Robux | 5 |
-| 500 Robux | 3 |
-| 800 Robux | 1 |
-| Nitro 99,99 € | 1 |
+| Récompense | Taux initial par exemplaire | Stock total |
+|---|---:|---:|
+| Décoration Discord | 2,5 % | 6 |
+| Nitro 9,99 € | 1 % | 5 |
+| 400 Robux | 1 % | 4 |
+| 800 Robux | 0,5 % | 3 |
+| 1 200 Robux | 0,2 % | 2 |
+| Nitro 99,99 € | 0,05 % | 1 |
+| **Total** | — | **21** |
 
-Ces plafonds sont des valeurs initiales proposées, pas une garantie de budget global. Vérifie les prix, taxes, conditions des fournisseurs et ton budget avant de lancer l'événement. Les lots physiques sont enregistrés comme gains à remettre manuellement ; le bot n'effectue aucun achat ni transfert automatique.
+Le calendrier de déblocage est défini par exemplaire dans `src/db/rewards.js`. Un exemplaire non remporté commence à progresser le lendemain de la fin de sa période : +10 points de pourcentage par jour. Les exemplaires d'une même catégorie sont suivis séparément par période de sortie. Les exemplaires indisponibles, déjà gagnés ou épuisés sont exclus du tirage.
+
+Les valeurs `STOCK_*` du fichier `.env` permettent de réduire le stock maximal par catégorie, sans dépasser le catalogue défini dans le code. Les gains premium sont enregistrés ; leur livraison reste manuelle par l'équipe.
 
 ## Calendrier et année
 
-- `EVENT_TIMEZONE=Europe/Paris`
+- `EVENT_TIMEZONE=Africa/Libreville`
 - `EVENT_YEAR=` vide = année courante du serveur Node.
 - Pour tester hors période, définis par exemple `EVENT_YEAR=2026` et adapte la date système ou la logique de test. En production, ne change pas l'année au milieu d'un événement.
 

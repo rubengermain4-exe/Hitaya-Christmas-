@@ -21,7 +21,7 @@ module.exports = {
   guildId: process.env.DISCORD_GUILD_ID || '',
   webBaseUrl: (process.env.WEB_BASE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   sessionSecret: process.env.SESSION_SECRET || 'change-me-before-deploying-this-app',
-  timezone: process.env.EVENT_TIMEZONE || 'Europe/Paris',
+  timezone: process.env.EVENT_TIMEZONE || 'Africa/Libreville',
   eventYear: configuredYear,
   startMonth: numberFromEnv('EVENT_START_MONTH', 12),
   startDay: numberFromEnv('EVENT_START_DAY', 10),
@@ -31,11 +31,11 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   databasePath: process.env.DATABASE_PATH || './data/hitaya.sqlite',
   stocks: {
-    decoration: numberFromEnv('STOCK_DECORATION', 22),
-    nitro_999: numberFromEnv('STOCK_NITRO_999', 9),
-    robux_200: numberFromEnv('STOCK_ROBUX_200', 5),
-    robux_500: numberFromEnv('STOCK_ROBUX_500', 3),
-    robux_800: numberFromEnv('STOCK_ROBUX_800', 1),
+    decoration: numberFromEnv('STOCK_DECORATION', 6),
+    nitro_999: numberFromEnv('STOCK_NITRO_999', 5),
+    robux_400: numberFromEnv('STOCK_ROBUX_400', 4),
+    robux_800: numberFromEnv('STOCK_ROBUX_800', 3),
+    robux_1200: numberFromEnv('STOCK_ROBUX_1200', 2),
     nitro_9999: numberFromEnv('STOCK_NITRO_9999', 1)
   }
 };

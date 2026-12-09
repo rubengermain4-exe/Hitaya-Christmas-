@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10091f">
+  <meta name="color-scheme" content="dark">
+  <title>Hitaya Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/activity.css">
+</head>
+<body>
+<div class="scene-glow" aria-hidden="true"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand-block">
+      <div class="brand-avatar" aria-hidden="true">❄</div>
+      <div class="brand-script">Hitaya <span>Christmas</span></div>
+      <div class="brand-rule"><i></i> ÉDITION FESTIVE <i></i></div>
+    </div>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-link active" id="nav-calendar"><span class="nav-icon">🎁</span><span>Calendrier</span></button>
+      <button class="nav-link" id="nav-board"><span class="nav-icon">🏆</span><span>Classement</span></button>
+      <button class="nav-link" id="nav-rewards"><span class="nav-icon">⭐</span><span>Récompenses</span></button>
+      <button class="nav-link sound-toggle" id="nav-sound" type="button" aria-pressed="true"><span class="nav-icon">🔔</span><span>Son</span></button>
+      <button class="nav-link sound-toggle" id="nav-music" type="button" aria-pressed="true"><span class="nav-icon">🎵</span><span>Musique</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="merry">Joyeux Noël ! <span>♥</span></div>
+      <p>Une surprise t'attend<br>chaque jour de décembre.</p>
+      <div class="side-snow">✦　❄　✧</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="hero-head">
+      <div class="hero-title-wrap">
+        <p class="eyebrow" id="tagline">✦ 22 JOURS. 22 SURPRISES. ✦</p>
+        <h1>Hitaya <span>Christmas</span></h1>
+        <div class="date-ribbon"><span>★</span> Du 10 au 31 décembre <span>★</span></div>
+      </div>
+      <div class="mobile-user" id="mobile-user" hidden>
+        <img id="mobile-avatar" alt="" width="42" height="42"><span id="mobile-username"></span>
+      </div>
+    </header>
+
+    <section class="calendar-panel" aria-label="Calendrier de l'Avent">
+      <div class="calendar-heading">
+        <div><span class="section-kicker">TON RENDEZ-VOUS QUOTIDIEN</span><h2>Le calendrier magique</h2></div>
+        <div class="progress-chip"><span>🎄</span><b id="opened">0</b><span class="muted">/ <span id="total">22</span> cadeaux</span></div>
+      </div>
+      <div class="doors" id="doors" aria-live="polite"></div>
+      <div class="calendar-note"><span>✨</span><span id="last-reward">Connecte-toi chaque jour pour ne rien manquer !</span><span class="heart">♥</span></div>
+    </section>
+
+    <footer class="main-foot"><span>HITAYA CHRISTMAS</span><span>FAIT AVEC <b>♥</b> POUR LA COMMUNAUTÉ</span></footer>
+  </main>
+
+  <aside class="right-rail">
+    <section class="profile-card" id="user" hidden>
+      <div class="profile-top"><div class="avatar-wrap"><img id="avatar" alt="" width="58" height="58"><span class="online-dot"></span><span class="initial" id="initial" hidden></span></div>
+        <div class="profile-copy"><span class="profile-label">JOUEUR / JOUEUSE</span><strong id="username">Connexion…</strong><span class="profile-sub">Membre de Hitaya</span></div>
+        <span class="crown">♛</span>
+      </div>
+      <div class="profile-stats"><div><b id="points">0</b><span>POINTS</span></div><div><b id="profile-opened">0</b><span>CASES OUVERTES</span></div></div>
+      <div class="profile-progress"><span></span></div>
+    </section>
+
+    <section class="side-card countdown-card">
+      <div class="side-card-title"><span class="title-icon clock-icon">◷</span><div><span class="section-kicker">PATIENCE, PETIT LUTIN</span><h3 id="clock-label">Prochaine case disponible dans</h3></div></div>
+      <div class="countdown" id="clock" aria-live="off">
+        <span class="digits" id="clock-digits" hidden><span class="cd-unit"><b id="cd-h">00</b><small>heures</small></span><i>:</i><span class="cd-unit"><b id="cd-m">00</b><small>min</small></span><i>:</i><span class="cd-unit"><b id="cd-s">00</b><small>sec</small></span></span>
+        <span class="clock-message" id="clock-message">Chargement du compte à rebours…</span>
+      </div>
+    </section>
+
+    <section class="side-card rewards-card" id="rewards-panel">
+      <div class="side-card-title"><span class="title-icon gift-icon">🎁</span><div><span class="section-kicker">UN PEU DE MAGIE</span><h3>Récompenses possibles</h3></div><span class="side-arrow">↗</span></div>
+      <div class="reward-grid">
+        <div class="reward-item"><div class="reward-art"><img src="/assets/rewards/casino.webp" alt="" loading="lazy" decoding="async"></div><b>Points</b><small>Casino</small></div>
+        <div class="reward-item"><div class="reward-art"><img src="/assets/rewards/decoration.webp" alt="" loading="lazy" decoding="async"></div><b>Décoration</b><small>Discord</small></div>
+        <div class="reward-item"><div class="reward-art"><img src="/assets/rewards/robux.webp" alt="" loading="lazy" decoding="async"></div><b>Robux</b><small>Roblox</small></div>
+        <div class="reward-item"><div class="reward-art"><img src="/assets/rewards/nitro.webp" alt="" loading="lazy" decoding="async"></div><b>Nitro</b><small>Discord</small></div>
+      </div>
+    </section>
+
+
+    <div class="right-snow" aria-hidden="true">✧　❄　✦</div>
+  </aside>
+</div>
+
+<div class="overlay" id="boot"><div class="dialog small"><div class="spinner" aria-hidden="true"></div><p id="boot-text">Connexion à Discord…</p></div></div>
+<div class="overlay" id="confirm" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="dialog-emblem">🎁</div><p class="section-kicker">UNE SURPRISE T'ATTEND</p><h2 id="confirm-title">Ouvrir la case du jour ?</h2><p id="confirm-text"></p><div class="actions"><button class="ghost" id="confirm-no" type="button">Plus tard</button><button class="primary" id="confirm-yes" type="button">✨ Ouvrir la case</button></div></div></div>
+<div class="overlay" id="reward" hidden><div class="dialog reveal" role="dialog" aria-modal="true" aria-labelledby="reward-title"><div class="gift">🎁</div><p class="section-kicker">LA MAGIE DE NOËL</p><h2 id="reward-title">Félicitations !</h2><p class="prize" id="reward-prize"></p><p id="reward-note"></p><div class="actions"><button class="primary" id="reward-close" type="button">Génial !</button></div></div></div>
+<div class="overlay" id="board" hidden><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="board-title"><p class="section-kicker">LES PLUS GRANDS LUTINS</p><h2 id="board-title">🏆 Classement</h2><p class="board-note" id="board-note"></p><ol class="rank" id="rank"></ol><div class="actions"><button class="primary" id="board-close" type="button">Fermer</button></div></div></div>
+<div class="overlay" id="rewards-dialog" hidden><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="rewards-title"><p class="section-kicker">TA COLLECTION</p><h2 id="rewards-title">🎁 Mes récompenses</h2><p class="board-note" id="rewards-note" hidden></p><div class="rewards-summary"><div><b id="rw-count">0</b><span>REÇUES</span></div><div><b id="rw-rank">0</b><span>PTS CLASSEMENT</span></div><div><b id="rw-casino">0</b><span>PTS CASINO</span></div></div><ul class="rewards-list" id="rewards-list"></ul><details class="rank-scale-box"><summary>Voir le barème du classement</summary><ul id="rank-scale"></ul></details><div class="actions"><button class="primary" id="rewards-close" type="button">Fermer</button></div></div></div>
+<div class="overlay" id="demo-dialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title"><div class="dialog-emblem">🧪</div><p class="section-kicker">MODE DÉMO</p><h2 id="demo-title">Entrer en mode démo ?</h2><p id="demo-text"></p><div class="actions"><button class="ghost" id="demo-no" type="button">Annuler</button><button class="primary" id="demo-yes" type="button">🧪 Entrer en mode démo</button></div></div></div>
+<div class="demo-bar" id="demo-bar" role="region" aria-label="Mode démo" hidden><span class="demo-badge">🧪 MODE DÉMO</span><span class="demo-date" id="demo-date"></span><button class="ghost" id="demo-reset" type="button" title="Recommencer la démo">↺ Recommencer</button><button class="primary" id="demo-next" type="button">Jour suivant ▶</button><span class="demo-hint">Clique sur ta photo de profil pour quitter</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/vendor/discord-sdk.js"></script>
+<script src="/sound.js"></script>
+<script src="/snow.js"></script>
+<script src="/activity.js"></script>
+</body>
+</html>
