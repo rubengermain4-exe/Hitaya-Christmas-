@@ -4,12 +4,14 @@ const { initializeStocks,claimDay }=require('../db/database');
 const { eventStatus }=require('../game/time');
 const { calendarPanel,profilePanel,leaderboardPanel,mainPanel,rewardPanel }=require('./ui');
 const { handleCommand }=require('./commands');
+const { startMonitor } = require('./monitor');
 
 const client=new Client({intents:[GatewayIntentBits.Guilds,GatewayIntentBits.GuildMessages],partials:[Partials.Channel]});
 client.once(Events.ClientReady||'ready',()=>{
   console.log(`🤍 Hitaya connecté en tant que ${client.user.tag}`);
   client.user.setActivity('Hitaya Christmas 🎄');
 });
+startMonitor();
 client.on('interactionCreate',async interaction=>{
   try {
     if(interaction.isChatInputCommand()) return await handleCommand(interaction);
